@@ -1,0 +1,341 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/albert-sans';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Depoo: paper, graphite ink, one oxide accent, square edges.
+ * Fonts are self-hosted (no third-party font CDN, for GDPR).
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Albert Sans Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-condensed: var(--font-display);
+  /* Figures use Inter's tabular digits rather than a monospace face. */
+  --font-mono: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+
+  --shadow-xs: 0 1px 0 0 color-mix(in srgb, var(--shadow-ink) 3%, transparent);
+  --shadow-sm: 0 1px 0 0 color-mix(in srgb, var(--shadow-ink) 5%, transparent);
+  --shadow-md: 0 2px 8px -2px
+    color-mix(in srgb, var(--shadow-ink) 10%, transparent);
+  --shadow-lg: 0 10px 24px -8px
+    color-mix(in srgb, var(--shadow-ink) 16%, transparent);
+  --shadow-xl: 0 16px 32px -10px
+    color-mix(in srgb, var(--shadow-ink) 20%, transparent);
+  --shadow-2xl: 0 24px 48px -12px
+    color-mix(in srgb, var(--shadow-ink) 26%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Headings share the logo's typeface (Albert Sans). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Focused by script after navigation, to be read out; not a control. */
+h1:focus {
+  outline: none;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+/* Dates, odometer and money use tabular digits so columns align. */
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'case';
+}
+
+.page-wrap {
+  width: min(1440px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .page-wrap {
+    width: min(1440px, calc(100% - 5rem));
+  }
+}
+
+.island-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-pop-in,
+  .animate-modal-in {
+    animation: none;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-link: var(--link);
+  --color-warning: var(--warning);
+  --color-ok: var(--ok);
+  --color-faint: var(--faint);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-ok-foreground: var(--ok-foreground);
+  --color-overlay: var(--overlay);
+  --color-plate-paper: var(--plate-paper);
+  --color-plate-paper-shade: var(--plate-paper-shade);
+  --color-plate-ink: var(--plate-ink);
+  --color-plate-frame: var(--plate-frame);
+  --color-plate-caption: var(--plate-caption);
+  --color-plate-band-text: var(--plate-band-text);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+:root {
+  /* Paper + graphite ink. Primary actions are ink; oxide is the brand accent;
+     red/amber/green are reserved for deadline status. */
+  --background: #f3efe8;
+  --foreground: #211d1b;
+  --card: #fbf9f5;
+  --card-foreground: #211d1b;
+  --popover: #fbf9f5;
+  --popover-foreground: #211d1b;
+  --primary: #211d1b;
+  --primary-foreground: #f3efe8;
+  --secondary: #e7e1d7;
+  --secondary-foreground: #211d1b;
+  --muted: #ebe6dd;
+  --muted-foreground: #69625b;
+  --faint: #948c83;
+  --accent: #e7e1d7;
+  --accent-foreground: #211d1b;
+  --brand: #a3402a;
+  --brand-foreground: #ffffff;
+  --link: #a3402a;
+  --destructive: #a3402a;
+  --destructive-foreground: #ffffff;
+  --warning: #a3402a;
+  --warning-foreground: #ffffff;
+  --ok: #211d1b;
+  --ok-foreground: #f3efe8;
+  /* Modal backdrop and shadow tint. */
+  --overlay: rgb(26 22 20 / 0.55);
+  --shadow-ink: #211d1b;
+  --border: #e0d9ce;
+  --input: #d3cbbf;
+  --ring: #a3402a;
+  --chart-1: #a3402a;
+  --chart-2: #211d1b;
+  --chart-3: #925400;
+  --chart-4: #69625b;
+  --chart-5: #d3cbbf;
+  --radius: 4px;
+  --sidebar: #ebe6dd;
+  --sidebar-foreground: #211d1b;
+  --sidebar-primary: #211d1b;
+  --sidebar-primary-foreground: #f3efe8;
+  --sidebar-accent: #e7e1d7;
+  --sidebar-accent-foreground: #211d1b;
+  --sidebar-border: #e0d9ce;
+  --sidebar-ring: #a3402a;
+
+  /*
+   * Licence plates copy real-world plates, so they ignore the theme and look
+   * the same in light and dark mode. Country-specific colours live in
+   * src/lib/countries.ts; shared ones are here.
+   */
+  --plate-paper: #ffffff;
+  --plate-paper-shade: #f3f4f6;
+  --plate-ink: #000000;
+  --plate-frame: #262626;
+  --plate-caption: #737373;
+  --plate-band-text: #ffffff;
+  --plate-eu-blue: #003399;
+  --plate-eu-gold: #ffcc00;
+  --plate-yellow: #f8c300;
+}
+
+.dark {
+  --background: #171412;
+  --foreground: #efe9e0;
+  --card: #1f1b18;
+  --card-foreground: #efe9e0;
+  --popover: #26221e;
+  --popover-foreground: #efe9e0;
+  --primary: #efe9e0;
+  --primary-foreground: #1a1715;
+  --secondary: #2c2723;
+  --secondary-foreground: #efe9e0;
+  --muted: #27231f;
+  --muted-foreground: #aba298;
+  --faint: #7f776e;
+  --accent: #2c2723;
+  --accent-foreground: #efe9e0;
+  --brand: #d4694e;
+  --brand-foreground: #1a0d08;
+  --link: #d4694e;
+  --destructive: #d4694e;
+  --destructive-foreground: #1a0d08;
+  --warning: #d4694e;
+  --warning-foreground: #1a0d08;
+  --ok: #efe9e0;
+  --ok-foreground: #1a1715;
+  --overlay: rgb(0 0 0 / 0.7);
+  --shadow-ink: #000000;
+  --border: #332d28;
+  --input: #3e3832;
+  --ring: #d4694e;
+  --chart-1: #d4694e;
+  --chart-2: #efe9e0;
+  --chart-3: #e8a317;
+  --chart-4: #aba298;
+  --chart-5: #3e3832;
+  --sidebar: #1f1b18;
+  --sidebar-foreground: #efe9e0;
+  --sidebar-primary: #efe9e0;
+  --sidebar-primary-foreground: #1a1715;
+  --sidebar-accent: #2c2723;
+  --sidebar-accent-foreground: #efe9e0;
+  --sidebar-border: #332d28;
+  --sidebar-ring: #d4694e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

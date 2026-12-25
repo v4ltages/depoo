@@ -1,0 +1,80 @@
+<!--
+A privacy notice for your own Depoo. How to use it:
+
+1. Copy the text below to a page of your own, such as your website.
+2. Replace everything in [square brackets] and delete what does not apply.
+3. Set the address of the page as PRIVACY_URL in .env and restart Depoo.
+
+It describes Depoo as it comes. If you changed the code, or your server or
+reverse proxy keeps more, add that. This is a starting point, not legal advice.
+Estonian: privacy-notice.et.md
+-->
+
+# Privacy notice
+
+Last changed: [date]
+
+This notice is about the Depoo at [address of your Depoo], a logbook for vehicle maintenance.
+
+## Who is responsible
+
+[Your name or company, registry code, postal address]
+
+Email: [contact address]
+
+If you enter data about other people, such as the drivers or customers of your company, your company is responsible for that data. We only store it for you.
+
+## What we keep and why
+
+| What                                                                     | Why                                                | Legal basis (GDPR)                           |
+| ------------------------------------------------------------------------ | -------------------------------------------------- | -------------------------------------------- |
+| Name or company name, VAT number if you give one, email, hashed password | To give you an account and let you sign in         | Contract, Article 6(1)(b)                    |
+| The vehicles, costs, records, issues, photos and files you add           | To keep your logbook                               | Contract, Article 6(1)(b)                    |
+| Settings, such as language and reminders                                 | To show Depoo the way you want it                  | Contract, Article 6(1)(b)                    |
+| Your email address, for reminders, confirmation links and password links | To send the messages you asked for or need         | Contract, Article 6(1)(b)                    |
+| IP address, in the server's memory and [in the logs of our web server]   | To stop password guessing and keep the server safe | Legitimate interest in security, Art 6(1)(f) |
+
+You need to give a name and an email address to have an account. The rest is up to you. We do not track you, show ads, sell data or make automated decisions about you.
+
+## How long we keep it
+
+- **Your account and everything in it:** until you delete it. [We delete accounts nobody has used for … years, after a warning by email.]
+- **Sign-ins:** 7 days.
+- **IP addresses:** in memory, used for up to an hour and gone when the server restarts. [Web server logs: … days.]
+- **Backups:** deleted data is gone from our backups after [… days].
+
+## Who else handles it
+
+We only share data with companies that run the service for us, under a data processing agreement:
+
+- Hosting: [company, country]
+- Email: [company, country]
+- File storage: [company, country]
+
+[All of them keep the data in the European Economic Area. / … keeps data in …, protected by ….]
+
+## Cookies
+
+Depoo only uses what it needs to work, so there is no cookie banner.
+
+| Name            | What for                                                        | How long           |
+| --------------- | --------------------------------------------------------------- | ------------------ |
+| `fleet_session` | Keeps you signed in                                             | 7 days             |
+| `lang`          | Remembers your language                                         | 1 year             |
+| Browser storage | Remembers your theme, language and the period for costs you use | Until you clear it |
+
+## Your rights
+
+You can do these yourself in Depoo:
+
+- **See and take your data:** account menu > _Import and export_ > _Everything in your account_.
+- **Correct it:** account menu > _Password and account_.
+- **Delete it:** account menu > _Password and account_ > _Delete account_.
+
+You can also ask us to limit how we use your data, or object to it. Write to [contact address]; we answer within a month.
+
+If you think we handle your data wrongly, you can complain to a data protection authority, for example where you live. Ours is [the Estonian Data Protection Inspectorate, www.aki.ee].
+
+## Changes
+
+If we change this notice, we put the new date at the top. [We tell you about important changes by email.]

@@ -1,0 +1,853 @@
+{
+  "common": {
+    "appName": "Depoo",
+    "tagline": "Sõidukite hooldustoimik igale ärile",
+    "view": "Vaata",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "cancel": "Tühista",
+    "save": "Salvesta",
+    "loading": "Laadimine...",
+    "backToFleet": "Tagasi sõidukite juurde",
+    "notFound": "Lehte ei leitud",
+    "notFoundDesc": "Teie otsitav leht ei ole olemas.",
+    "download": "Laadi alla",
+    "close": "Sulge",
+    "selectedCount": "{{count}} valitud",
+    "confirmTitle": "Kas olete kindel?",
+    "language": "Keel",
+    "theme": {
+      "label": "Teema",
+      "light": "Hele",
+      "dark": "Tume",
+      "auto": "Seadme järgi"
+    },
+    "remove": "Eemalda",
+    "skipToContent": "Liigu sisu juurde",
+    "errorTitle": "Midagi läks valesti",
+    "errorDesc": "Lehte ei õnnestunud kuvada. Salvestatud andmed on alles.",
+    "tryAgain": "Proovi uuesti"
+  },
+  "nav": {
+    "sign_in": "Logi sisse",
+    "sign_up": "Registreeru",
+    "sign_out": "Logi välja",
+    "fleet": "Autopark",
+    "label": "Peamenüü",
+    "privacy": "Privaatsus"
+  },
+  "dashboard": {
+    "heading": "Sõidukid",
+    "addVehicle": "Lisa sõiduk",
+    "noVehicles": "Sõidukeid veel pole",
+    "noVehiclesDesc": "Lisage oma esimene sõiduk, et hakata oma sõidukeid jälgima.",
+    "table": {
+      "vehicle": "Sõiduk",
+      "year": "Aasta",
+      "leasing": "Liising",
+      "nextService": "Järgmine hooldus",
+      "search": "Otsi nime, numbrit, märkust",
+      "noResults": "Otsingule ja filtrile ei vasta ühtegi sõidukit",
+      "showingCount": "Näitan {{shown}} / {{total}} sõidukit",
+      "totalKm": "Läbisõit",
+      "nextDeadline": "Järgmine tähtaeg",
+      "clearSearch": "Tühjenda filtrid",
+      "actions": "Toimingud",
+      "viewDetails": "Vaata üksikasju",
+      "relative": {
+        "inDays": "{{count}} päeva pärast",
+        "overdue": "{{count}} päeva üle",
+        "today": "täna",
+        "tomorrow": "homme"
+      },
+      "insurance": "Kindlustus",
+      "until": "kuni {{date}}",
+      "policies": {
+        "kasko": "Kasko",
+        "traffic": "Liiklus"
+      }
+    },
+    "attention": {
+      "heading": "Vajab tähelepanu",
+      "severity": "Probleem: {{severity}}",
+      "all": "Näita kõiki ({{count}})",
+      "less": "Näita vähem"
+    },
+    "fleetHeading": "Kõik sõidukid",
+    "leasingLine": "liising {{amount}} / kuu",
+    "board": {
+      "status": "Autopargi seis",
+      "ok": "Korras",
+      "soon": "Tähtaeg läheneb",
+      "overdue": "Tähtaeg ületatud",
+      "service": "Hoolduses",
+      "open": "Kuupäevad puuduvad",
+      "noDeadlines": "Tähtaegu pole määratud",
+      "more": "+{{count}} veel",
+      "issue": "Lahtine probleem"
+    },
+    "views": {
+      "label": "Vaade",
+      "board": "Boksid",
+      "table": "Tabel"
+    },
+    "importInstead": "Impordi Excelist"
+  },
+  "vehicle": {
+    "fields": {
+      "name": "Sõiduki nimi",
+      "nameRequired": "Sõiduki nimi *",
+      "licensePlate": "Registreerimisnumber",
+      "licensePlateRequired": "Registreerimisnumber *",
+      "country": "Riik",
+      "year": "Aasta",
+      "odometerKm": "Läbisõit ({{unit}})",
+      "countryRequired": "Riik *"
+    },
+    "tabs": {
+      "info": "Info",
+      "records": "Kirjed",
+      "issues": "Probleemid",
+      "documents": "Failid",
+      "listLabel": "Sõiduki sektsioonid"
+    },
+    "sections": {
+      "basicInfo": "Põhiinfo",
+      "leasing": "Liising",
+      "costs": "Kulud",
+      "notes": "Märkused"
+    },
+    "leasing": {
+      "endDate": "Lõppkuupäev",
+      "residualValue": "Jääkväärtus (€)",
+      "amount": "Liisingumakse (€)"
+    },
+    "insurance": {
+      "paymentPeriod": "Makseperiood",
+      "periodYear": "Aastas",
+      "periodQuarter": "Kvartalis",
+      "periodMonth": "Kuus"
+    },
+    "notes_placeholder": "Lisamärkused..."
+  },
+  "vehicleForm": {
+    "add": "Lisa sõiduk",
+    "edit": "Muuda: {{name}}",
+    "saveVehicle": "Salvesta sõiduk",
+    "editing": "Muutmisel",
+    "saveChanges": "Salvesta muudatused",
+    "saving": "Salvestamine...",
+    "saveError": "Sõiduki salvestamine ebaõnnestus.",
+    "countries": {
+      "eu": "Euroopa Liit",
+      "other": "Teised riigid",
+      "select": "Vali riik"
+    },
+    "placeholders": {
+      "name": "nt. Volvo 452 FPX",
+      "plate": "nt. 123 ABC",
+      "year": "nt. 2024"
+    },
+    "newVehicle": "Uus sõiduk",
+    "deadlinesHint": "Tähtaeg kuupäeva, läbisõidu või mõlema järgi: kumb saabub enne.",
+    "changes_one": "{{count}} salvestamata muudatus",
+    "changes_other": "{{count}} salvestamata muudatust",
+    "noChanges": "Muudatusi pole",
+    "requiredHint": "Tärniga (*) väljad on kohustuslikud, ülejäänu võib hiljem lisada.",
+    "confirmSave": "Muutsite:\n{{fields}}",
+    "leave": "Teil on salvestamata muudatusi. Kas lahkute salvestamata?",
+    "fields": {
+      "mileage": "Läbisõit",
+      "leasingPeriod": "Liisingu periood",
+      "kaskoAmount": "Kasko",
+      "kaskoPeriod": "Kasko periood",
+      "trafficAmount": "Liikluskindlustus",
+      "trafficPeriod": "Liikluskindlustuse periood",
+      "type": "Sõiduki tüüp"
+    },
+    "addDeadline": "Lisa tähtaeg",
+    "customName": "Tähtaja nimi",
+    "customOption": "Muu…",
+    "dueDate": "Tähtaeg",
+    "dueKm": "Läbisõidul ({{unit}})",
+    "noDeadlines": "Tähtaegu pole veel.",
+    "orAt": "või",
+    "removeDeadline": "Eemalda {{label}}",
+    "types": {
+      "car": "Sõiduauto",
+      "van": "Kaubik",
+      "truck": "Veoauto",
+      "bus": "Buss"
+    },
+    "insurance": {
+      "amount": "Makse (€)",
+      "expiry": "Kehtib kuni"
+    },
+    "service": {
+      "title": "Hooldusplaan",
+      "everyKm": "Iga ({{unit}})",
+      "everyMonths": "Iga (kuud)",
+      "kmPlaceholder": "30000",
+      "last": "Viimane hooldus",
+      "noneLogged": "Pole veel logitud",
+      "next": "Järgmine hooldus",
+      "atKm": "{{distance}} juures",
+      "byDate": "hiljemalt {{date}}",
+      "or": "või",
+      "estimate": "Praeguse kasutuse järgi",
+      "usage": "{{distance}}/päevas",
+      "fixed": "Tähtaegades on fikseeritud hoolduse kuupäev; see asendab plaani.",
+      "needsLast": "Lisage hoolduse kirje (märkige „plaaniline hooldus“), et arvestus algaks.",
+      "hint": "Määra intervall ja Depoo arvutab järgmise hoolduse kirjete ja läbisõidu põhjal."
+    },
+    "leaveAction": "Lahku salvestamata",
+    "moreDetails": "Lisa rohkem andmeid",
+    "moreHint": "Hooldusplaan, kasko, liising ja märkused",
+    "errors_one": "{{count}} väli vajab parandamist",
+    "errors_other": "{{count}} välja vajab parandamist",
+    "mileage": {
+      "lower": "Uus läbisõit on väiksem kui enne. Kontrollige, ega seal pole trükiviga.",
+      "higher": "Uus läbisõit on üle kahe korra suurem. Kontrollige, ega seal pole trükiviga."
+    },
+    "hints": {
+      "mileage": "Selle järgi arvutatakse läbisõidust sõltuvad tähtajad.",
+      "residualValue": "Summa, mis jääb lepingu lõpus tasuda.",
+      "traffic": "Kohustuslik kindlustus teistele tekitatud kahju jaoks.",
+      "kasko": "Vabatahtlik kindlustus teie enda sõiduki kahjude jaoks."
+    }
+  },
+  "vehicleDetail": {
+    "confirmDelete": "Kas kustutada {{name}} ({{plate}})? Kustuvad ka selle kirjed, probleemid ja failid.",
+    "daysOverdue": "{{days}} p üle",
+    "daysLeft": "{{days}} p jäänud",
+    "deadlines": "Tähtajad",
+    "addDate": "Lisa kuupäev",
+    "residualValue": "Jääkväärtus",
+    "deleteError": "Sõiduki kustutamine ebaõnnestus.",
+    "odometer": "Läbisõit",
+    "odometerAsOf": "seisuga {{date}}",
+    "totalCosts": "Kokku",
+    "perYear": "/ aasta",
+    "perQuarter": "/ kvartal",
+    "perMonth": "/ kuu",
+    "backToVehicle": "Tagasi sõiduki juurde",
+    "menuLabel": "Rohkem tegevusi",
+    "noDetailsTitle": "Üksikasjad puuduvad",
+    "noDetailsDesc": "Lisage liisingu-, kindlustus- ja hooldusinfo, et olulised kuupäevad oleksid alati kursis.",
+    "addDetails": "Lisa andmeid",
+    "fromPlan": "plaani järgi",
+    "updateOdometer": "Uuenda läbisõitu",
+    "confirmLowerOdometer": "{{value}} on väiksem kui praegune läbisõit ({{distance}}). Kas salvestada ikkagi?",
+    "setPlan": "Määra intervall",
+    "planWaiting": "Järgmine hooldus: arvestuse alustamiseks lisage viimane hooldus",
+    "logService": "Lisa hooldus",
+    "confirmHigherOdometer": "{{value}} on üle kahe korra suurem kui praegune läbisõit ({{distance}}). Kas salvestada ikkagi?",
+    "confirmRemoveDeadline": "Kas eemaldada „{{name}}“ selle sõiduki tähtaegadest?",
+    "addOdometer": "Lisa läbisõit",
+    "quick": {
+      "service": "Hooldus",
+      "mileage": "Läbisõit",
+      "issue": "Probleem"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Logi sisse",
+      "email": "E-post",
+      "password": "Parool",
+      "submit": "Logi sisse",
+      "submitting": "Sisselogimine...",
+      "noAccount": "Pole kontot?",
+      "createOne": "Loo konto",
+      "error": "Sisselogimine ebaõnnestus",
+      "subtitle": "Logi sisse, et oma sõidukeid hallata",
+      "forgot": "Unustasite parooli?"
+    },
+    "register": {
+      "title": "Loo konto",
+      "email": "E-post",
+      "password": "Parool",
+      "confirmPassword": "Kinnita parool",
+      "submit": "Loo konto",
+      "submitting": "Konto loomine...",
+      "hasAccount": "Juba on konto?",
+      "signIn": "Logi sisse",
+      "error": "Registreerimine ebaõnnestus",
+      "subtitle": "Üks sisselogimine kogu autopargile",
+      "accountType": "Konto tüüp",
+      "company": "Ettevõte",
+      "person": "Eraisik",
+      "companyName": "Ettevõtte nimi",
+      "firstName": "Eesnimi",
+      "lastName": "Perekonnanimi",
+      "passwordHint": "Vähemalt 8 tähemärki.",
+      "vatNumber": "KMKR number (valikuline)"
+    },
+    "showPassword": "Näita parooli",
+    "hidePassword": "Peida parool",
+    "brand": {
+      "ok": "Suletud uks: depoos, midagi pole tähtajaks vaja.",
+      "soon": "Üks punane liist: tähtaeg 30 päeva jooksul.",
+      "overdue": "Kõik liistud punased: tähtaeg on möödas.",
+      "service": "Pooleldi avatud: hooldus käib.",
+      "footer": "Oma serveris · avatud lähtekood · tehtud Eestis",
+      "issue": "Keskmine liist punane: midagi vajab parandamist."
+    },
+    "closed": {
+      "title": "Registreerimine on suletud",
+      "description": "See Depoo on privaatne. Küsige kontot selle haldajalt."
+    },
+    "forgot": {
+      "title": "Unustasite parooli?",
+      "subtitle": "Sisestage oma e-post ja saadame lingi uue parooli valimiseks.",
+      "submit": "Saada link",
+      "submitting": "Saatmine...",
+      "sentTitle": "Vaadake oma e-posti",
+      "sent": "Kui aadressil {{email}} on siin konto, on link teel. See kehtib 1 tunni.",
+      "spam": "Kirja pole? Vaadake rämpsposti kausta.",
+      "back": "Tagasi sisselogimise juurde"
+    },
+    "reset": {
+      "title": "Valige uus parool",
+      "subtitle": "Logime teid siin sisse ja kõigis teistes seadmetes välja.",
+      "submit": "Salvesta parool",
+      "submitting": "Salvestamine...",
+      "again": "Küsi uus link"
+    },
+    "confirm": {
+      "title": "Kinnitage oma e-post",
+      "description": "Kas {{email}} on teie aadress?",
+      "submit": "Jah, kinnita",
+      "doneTitle": "E-post on kinnitatud",
+      "done": "Paroolilingid ja tähtaegade meeldetuletused jõuavad teieni sellel aadressil.",
+      "open": "Ava Depoo",
+      "again": "Logi sisse, et saada uus link"
+    },
+    "expired": {
+      "title": "See link enam ei kehti",
+      "description": "See on aegunud või juba kasutatud."
+    }
+  },
+  "validation": {
+    "required": "See väli on kohustuslik",
+    "invalid": "Vigane väärtus",
+    "invalidDate": "Vigane kuupäev (AAAA-KK-PP)",
+    "invalidMoney": "Vigane summa (nt 123.45)",
+    "invalidYear": "Aasta peab olema vahemikus 1900–2099",
+    "invalidPeriod": "Valige kehtiv makseperiood",
+    "invalidCountry": "Valige kehtiv riik",
+    "invalidEmail": "Sisestage kehtiv e-posti aadress",
+    "invalidId": "Vigane tunnus",
+    "passwordMinLength": "Parool peab olema vähemalt 8 tähemärki",
+    "passwordMismatch": "Paroolid ei ühti",
+    "serviceOrder": "Järgmine hooldus peab olema võrdne või hilisem kui eelmine",
+    "too_small": "Väärtus on liiga lühike",
+    "too_big": "Väärtus on liiga pikk",
+    "invalid_format": "Vigane formaat",
+    "invalid_type": "Vigane väärtus",
+    "invalid_value": "Vigane väärtus",
+    "invalidOdometer": "Sisestage täisarv, 0 või suurem",
+    "odometerTooLow": "Läbisõit ei tohi olla väiksem kui sõiduki praegune läbisõit",
+    "resolvedBeforeReported": "Lahendamise kuupäev ei tohi olla varasem kui avastamise kuupäev",
+    "tooLong": "Liiga pikk (kuni 200 tähemärki)",
+    "invalidNumber": "Sisestage nullist suurem täisarv",
+    "implausibleYear": "Kontrollige aastat: kirjutage neli numbrit, nt 2027",
+    "deadlineNeedsDue": "Lisage kuupäev või läbisõit",
+    "duplicatePlate": "Teil on juba selle numbriga sõiduk",
+    "badCredentials": "Vale e-post või parool",
+    "emailTaken": "Selle e-postiga konto on juba olemas",
+    "tooManyLogins": "Liiga palju ebaõnnestunud katseid. Proovige 15 minuti pärast uuesti.",
+    "tooManyAccounts": "Teie võrgust on loodud liiga palju kontosid. Proovige tunni pärast uuesti.",
+    "registrationClosed": "Registreerimine on suletud",
+    "serverError": "Midagi läks valesti. Palun proovige uuesti.",
+    "busy": "Server on hõivatud. Proovige hetke pärast uuesti.",
+    "passwordTooLong": "Parool on liiga pikk (kuni 72 tähemärki)",
+    "wrongPassword": "Vale parool",
+    "invalidVat": "Kontrollige KMKR numbrit: see algab riigikoodiga, nt EE123456789",
+    "linkExpired": "See link on aegunud või juba kasutatud. Küsige uus.",
+    "tooManyEmails": "Liiga palju kirju küsitud. Proovige tunni pärast uuesti."
+  },
+  "placeholders": {
+    "email": "teie@example.com",
+    "password": "Teie parool",
+    "passwordRepeat": "Korrake parooli",
+    "money": "0.00",
+    "odometer": "nt. 125000",
+    "companyName": "nt. Põhjatee Logistika OÜ",
+    "firstName": "nt. Mari",
+    "lastName": "nt. Tamm"
+  },
+  "footer": {
+    "copyright": "© {{year}} v4ltages. Depoo on vaba tarkvara litsentsiga AGPL-3.0, ilma igasuguse garantiita.",
+    "sourceCode": "Lähtekood",
+    "readLicense": "Loe AGPL-3.0 litsentsi",
+    "logoLicense": "Logo kasutustingimused",
+    "openSource": "Avatud lähtekoodi litsentsid"
+  },
+  "licenses": {
+    "title": "Avatud lähtekoodi litsentsid",
+    "intro": "Depoo on üles ehitatud avatud lähtekoodi kogukonna õlgadele. See leht loetleb avatud lähtekoodiga teegid, mida selle loomisel kasutati.",
+    "thankYou": "Südamlik aitäh kõigile arendajatele ja hoidjatele, kes annavad oma aega ja teadmisi avatud lähtekoodile. Teie töö teeb sellised projektid võimalikuks.",
+    "runtime": "Käitusaja teegid",
+    "devTools": "Arendustööriistad",
+    "note": "Loetletud versioonid kajastavad sõltuvusi viimase väljalaske ajal. Iga teek jääb vastavate autorite omandiks ja seda kasutatakse ülaltoodud litsentsitingimuste alusel.",
+    "fullTexts": "Teekide ja fontide litsentside täistekstid"
+  },
+  "documents": {
+    "uploading": "Üleslaadimine...",
+    "deleteConfirm": "Kas kustutada „{{name}}“?",
+    "deleteConfirmLinked": "Kas kustutada „{{name}}“? See on lingitud {{issues}} probleemi ja {{records}} kirjega; need lingid eemaldatakse.",
+    "viewFile": "Vaata {{name}}",
+    "previewNotAvailable": "Eelvaade pole selle failitüübi jaoks saadaval",
+    "previewError": "Eelvaadet ei õnnestunud laadida",
+    "tooLarge": "{{name}} on suurem kui 10 MB piirang",
+    "loadError": "Dokumentide laadimine ebaõnnestus.",
+    "uploadError": "Üleslaadimine ebaõnnestus. Proovige uuesti.",
+    "deleteError": "Dokumendi kustutamine ebaõnnestus.",
+    "downloadError": "Dokumendi allalaadimine ebaõnnestus.",
+    "dropToAttach": "või lohistage failid siia",
+    "uploadAndLink": "Lisa foto või fail",
+    "empty": "Dokumente pole veel — laadi esimene fail üles.",
+    "searchPlaceholder": "Otsige faile, kviitungeid, seotud töid…",
+    "showingCount": "Näitan {{shown}} / {{total}}",
+    "rename": "Nimeta ümber {{name}}",
+    "actionsMenu": "Faili tegevused: {{name}}",
+    "renameError": "Sildi muutmine ebaõnnestus.",
+    "sort": {
+      "label": "Sorteerimine",
+      "newest": "Uusimad",
+      "oldest": "Vanimad",
+      "name": "Nimi (A-Ö)"
+    },
+    "filters": {
+      "label": "Filtreeri dokumente",
+      "all": "Kõik",
+      "linked": "Lingitud",
+      "unlinked": "Lingimata",
+      "noResults": "Valitud filtrile ei vasta ühtegi dokumenti.",
+      "clear": "Tühista",
+      "anyLink": "Kõik failid"
+    },
+    "upload": "Laadi üles",
+    "dropOverlay": "Lohistage failid siia üleslaadimiseks",
+    "emptyTitle": "Laadi üles kviitungid, arved ja fotod",
+    "emptyHint": "Lohistage failid siia või klõpsake valimiseks. PDF-id ja fotod kuni 10 MB. Pildistage kviitung telefoniga ja see jõuab siia.",
+    "renameShort": "Nimeta ümber",
+    "kinds": {
+      "label": "Faili tüüp",
+      "all": "Kõik",
+      "image": "Fotod",
+      "pdf": "PDF",
+      "other": "Muud"
+    }
+  },
+  "records": {
+    "add": "Lisa kirje",
+    "actionsMenu": "Kirje tegevused: {{description}}",
+    "odometerConfirm": "Sisestatud läbisõit on oluliselt suurem kui sõiduki praegune näit. Kas salvestada sellegipoolest?",
+    "addTitle": "Uus kirje",
+    "editTitle": "Muuda kirjet",
+    "description": "Mis tehti *",
+    "descriptionPlaceholder": "nt. Õli- ja filtri vahetus",
+    "date": "Kuupäev",
+    "documents": "Tšekid ja failid",
+    "save": "Salvesta kirje",
+    "saving": "Salvestamine...",
+    "downloadDocument": "Laadi alla {{name}}",
+    "none": "Kirjeid veel pole.",
+    "deleteConfirm": "Kas kustutada „{{description}}“?",
+    "loadError": "Kirjete laadimine ebaõnnestus.",
+    "saveError": "Kirje salvestamine ebaõnnestus.",
+    "deleteError": "Kirje kustutamine ebaõnnestus.",
+    "odometer": "Läbisõit ({{unit}})",
+    "cost": "Maksumus (€)",
+    "createdAt": "Loodud {{date}}",
+    "updateVehicleOdometer": "Uuenda sõiduki läbisõitu",
+    "searchPlaceholder": "Otsi kirjeid",
+    "showingCount": "Näitan {{shown}} / {{total}}",
+    "noResults": "Otsingule ei vasta ühtegi kirjet.",
+    "clearSearch": "Tühista",
+    "totalCost": "Kokku: {{amount}}",
+    "yearCount_one": "{{count}} kirje",
+    "yearCount_other": "{{count}} kirjet",
+    "isService": "See oli plaaniline hooldus (järgmine arvestatakse sellest)",
+    "serviceTag": "Hooldus",
+    "serviceNeedsKm": "Hooldusplaan arvestab läbisõitu, lisage näit"
+  },
+  "issues": {
+    "add": "Lisa probleem",
+    "actionsMenu": "Probleemi tegevused: {{title}}",
+    "addTitle": "Uus probleem",
+    "editTitle": "Muuda probleemi",
+    "title": "Mis on viga *",
+    "titlePlaceholder": "nt kriipiv heli esisillal",
+    "description": "Kirjeldus",
+    "descriptionPlaceholder": "Kirjelda probleemi ja millal see esineb...",
+    "severity": "Tähtsus",
+    "status": "Olek",
+    "reportedOn": "Avastatud",
+    "resolvedOn": "Lahendatud",
+    "odometer": "Läbisõit ({{unit}})",
+    "updateVehicleOdometer": "Uuenda sõiduki läbisõitu",
+    "documents": "Fotod ja failid",
+    "records": "Kirjed, mis probleemi lahendasid",
+    "noRecords": "Kirjeid veel pole",
+    "resolvedBy": "Lahendatud",
+    "save": "Salvesta probleem",
+    "saving": "Salvestan...",
+    "none": "Probleeme pole teatatud.",
+    "deleteConfirm": "Kas kustutada „{{title}}“?",
+    "loadError": "Probleeme ei õnnestunud laadida.",
+    "saveError": "Probleemi ei õnnestunud salvestada.",
+    "deleteError": "Probleemi ei õnnestunud kustutada.",
+    "downloadDocument": "Laadi alla {{name}}",
+    "filters": {
+      "search": "Otsi probleeme",
+      "all": "Kõik",
+      "open": "Filtrid",
+      "done": "Valmis",
+      "clear": "Tühjenda filtrid",
+      "showingCount": "Näitan {{shown}} / {{total}}",
+      "noResults": "Selliste filtritega probleeme ei leitud."
+    },
+    "severities": {
+      "low": "Madal",
+      "medium": "Keskmine",
+      "high": "Kõrge",
+      "critical": "Kriitiline"
+    },
+    "statuses": {
+      "open": "Avatud",
+      "in_progress": "Töös",
+      "resolved": "Lahendatud",
+      "dismissed": "Lükati tagasi"
+    },
+    "views": {
+      "label": "Näita probleeme",
+      "active": "Avatud",
+      "closed": "Suletud",
+      "all": "Kõik"
+    },
+    "noneIn": {
+      "active": "Avatud probleeme pole.",
+      "closed": "Suletud probleeme pole.",
+      "all": "Probleeme pole teatatud."
+    },
+    "showAll": "Näita kõiki",
+    "markResolved": "Märgi lahendatuks",
+    "resolveConfirm": "Kas märkida „{{title}}“ tänase kuupäevaga lahendatuks?"
+  },
+  "deadlines": {
+    "kmLeft": "{{distance}} jäänud",
+    "kmOver": "{{distance}} üle",
+    "kinds": {
+      "inspection": "Tehnoülevaatus",
+      "recertification": "Taastõendamine",
+      "service": "Hooldus",
+      "tachograph": "Tahhograafi kalibreerimine",
+      "adr": "ADR-tunnistus",
+      "vehicleTax": "Mootorsõidukimaks",
+      "warranty": "Garantii",
+      "fireExtinguisher": "Tulekustuti",
+      "custom": "Muu",
+      "kasko": "Kasko",
+      "traffic": "Liikluskindlustus",
+      "leasingEnd": "Liisingu lõpp"
+    },
+    "needsMileage": "läbisõit puudu"
+  },
+  "account": {
+    "label": "Konto",
+    "distanceUnit": "Kauguse ühik",
+    "km": "Kilomeetrid (km)",
+    "mi": "Miilid (mi)",
+    "error": "Ühiku salvestamine ebaõnnestus.",
+    "title": "Parool ja konto",
+    "signOutError": "Väljalogimine ebaõnnestus. Palun proovige uuesti.",
+    "password": {
+      "title": "Muuda parooli",
+      "description": "Kõik teised sellesse kontosse sisse logitud seadmed logitakse välja.",
+      "current": "Praegune parool",
+      "new": "Uus parool",
+      "repeat": "Korrake uut parooli",
+      "submit": "Muuda parooli",
+      "saved": "Parool on muudetud. Teised seadmed on välja logitud."
+    },
+    "delete": {
+      "title": "Kustuta konto",
+      "description": "Kustutab konto koos kõigi sõidukite, kirjete, probleemide ja failidega. Seda ei saa tagasi võtta.",
+      "exportFirst": "Eksportige enne oma andmed",
+      "password": "Parool",
+      "submit": "Kustuta konto",
+      "confirmTitle": "Kas kustutada see konto?",
+      "confirmMessage": "Kõik sõidukid, kirjed, probleemid ja failid kustutatakse jäädavalt kõigi jaoks, kes seda kontot kasutavad."
+    },
+    "company": {
+      "vatNumber": "KMKR number",
+      "vatHint": "Koos riigikoodiga, nt EE123456789."
+    },
+    "details": {
+      "title": "Teie andmed",
+      "saved": "Andmed on salvestatud."
+    },
+    "email": {
+      "title": "Muuda e-posti",
+      "description": "Selle aadressiga logite sisse ning sinna tulevad meeldetuletused ja paroolilingid.",
+      "new": "Uus e-post",
+      "submit": "Muuda e-posti",
+      "confirm": "Kas viia konto üle aadressile {{email}}? Edaspidi logite sisse selle aadressiga.",
+      "saved": "E-post on muudetud. Edaspidi logige sisse aadressiga {{email}}.",
+      "savedConfirm": "E-post on muudetud. Kinnitamiseks avage link, mille saatsime aadressile {{email}}."
+    },
+    "confirmEmail": {
+      "text": "Kinnitage {{email}}, et saada tähtaegade meeldetuletusi e-postiga.",
+      "submit": "Saada mulle link",
+      "sent": "Link on saadetud aadressile {{email}}. Kirja pole? Vaadake rämpsposti kausta."
+    },
+    "reminders": {
+      "title": "Tähtaegade meeldetuletused",
+      "description": "E-kiri, kui tähtaeg läheneb, ja veel üks, kui see on möödas.",
+      "off": "Väljas",
+      "days": "{{days}} päeva enne",
+      "saved": "Meeldetuletused on salvestatud."
+    }
+  },
+  "transfer": {
+    "title": "Import ja eksport",
+    "description": "Tooge oma sõidukid ja hooldusajalugu Exceli-, OpenDocumenti- või CSV-failist sisse või laadige kõik failina alla.",
+    "templateFile": "depoo-mall",
+    "yes": "Jah",
+    "no": "Ei",
+    "row": "Rida",
+    "place": "{{sheet}}, rida {{row}}:",
+    "preview": "{{sheet}}: esimesed read nii, nagu need salvestatakse",
+    "kinds": {
+      "vehicles": "Sõidukid",
+      "deadlines": "Muud tähtajad",
+      "records": "Kirjed",
+      "issues": "Probleemid"
+    },
+    "periods": {
+      "year": "Aasta",
+      "quarter": "Kvartal",
+      "month": "Kuu"
+    },
+    "fields": {
+      "plate": "Registreerimisnumber",
+      "model": "Mudel (lisatakse nimele)",
+      "nextService": "Järgmine hooldus",
+      "nextServiceKm": "Järgmine hooldus läbisõidul",
+      "warrantyKm": "Garantii läbisõiduni",
+      "lastServiceKm": "Viimane hooldus läbisõidul",
+      "serviceIntervalKm": "Hooldusvälp",
+      "serviceIntervalMonths": "Hooldusvälp kuudes",
+      "trafficExpiry": "Liikluskindlustus kuni",
+      "trafficAmount": "Liikluskindlustuse makse",
+      "trafficPeriod": "Liikluskindlustuse makseperiood",
+      "kaskoExpiry": "Kasko kuni",
+      "kaskoAmount": "Kasko makse",
+      "kaskoPeriod": "Kasko makseperiood",
+      "leasingAmount": "Liisingumakse",
+      "leasingPeriod": "Liisingu makseperiood",
+      "deadlineName": "Tähtaja nimi",
+      "dueKm": "Tähtaeg läbisõidul",
+      "work": "Mis tehti",
+      "cost": "Maksumus",
+      "isService": "Plaaniline hooldus",
+      "issue": "Mis on viga",
+      "repairs": "Remont"
+    },
+    "import": {
+      "title": "Import",
+      "description": "Depoos juba olevaid sõidukeid ei muudeta. Neile lisatakse ainult puuduvad kirjed ja probleemid.",
+      "hint": "Valige Exceli (.xlsx), OpenDocumenti (.ods) või CSV-fail või lohistage see siia. Sobib iga paigutus: enne salvestamist kontrollite veerud üle.",
+      "choose": "Vali fail",
+      "template": "Laadi alla mall",
+      "check": "Kontrollige: {{file}}",
+      "otherFile": "Vali teine fail",
+      "submit": "Impordi",
+      "saving": "Importimine…"
+    },
+    "sheet": {
+      "kind": "Need read on",
+      "unit": "Vahemaad on",
+      "skip": "Ära impordi",
+      "columnsHint": "Valige, mida iga veerg teie failis tähendab. Tärniga (*) väljad on vajalikud.",
+      "unnamed": "Veerg {{number}}",
+      "example": "nt {{value}}",
+      "skipped": "Seda lehte ei impordita. Kui siin on sõidukid, kirjed või probleemid, valige see üleval."
+    },
+    "defaults": {
+      "title": "Kui sõidukil endal väärtust pole",
+      "hint": "Kasutatakse ridadel, kus failis pole riiki või tüüpi.",
+      "keepRest": "Lisa importimata veerud sõiduki märkustesse"
+    },
+    "count": {
+      "vehicles_one": "{{count}} sõiduk",
+      "vehicles_other": "{{count}} sõidukit",
+      "records_one": "{{count}} kirje",
+      "records_other": "{{count}} kirjet",
+      "issues_one": "{{count}} probleem",
+      "issues_other": "{{count}} probleemi",
+      "rows_one": "{{count}} rida",
+      "rows_other": "{{count}} rida"
+    },
+    "ready": "Importimiseks valmis: {{what}}.",
+    "nothingReady": "Importida pole veel midagi.",
+    "existing_one": "{{count}} sõiduk on juba Depoos ja jääb muutmata.",
+    "existing_other": "{{count}} sõidukit on juba Depoos ja jäävad muutmata.",
+    "missingColumn": "{{sheet}}: valige veerg väljale „{{field}}“.",
+    "leftOut_one": "{{count}} rida jääb välja",
+    "leftOut_other": "{{count}} rida jääb välja",
+    "unread_one": "{{count}} väärtust ei õnnestunud lugeda ja see jääb tühjaks",
+    "unread_other": "{{count}} väärtust ei õnnestunud lugeda ja need jäävad tühjaks",
+    "states": {
+      "existing": "Juba Depoos",
+      "left-out": "Jääb välja"
+    },
+    "problems": {
+      "missing": "„{{field}}“ on tühi",
+      "plate": "„{{plate}}“ ei ole registreerimisnumber",
+      "twice": "Sama number on real {{row}}",
+      "unknownVehicle": "Sõidukit „{{plate}}“ pole failis ega Depoos",
+      "unread": "{{field}}: „{{value}}“",
+      "serviceNoDate": "Plaanilisel hooldusel peab olema kuupäev, seega salvestatakse see tavalise kirjena"
+    },
+    "done": "Imporditud: {{what}}.",
+    "nothingNew": "Midagi uut polnud lisada.",
+    "duplicates_one": "{{count}} rida oli juba Depoos.",
+    "duplicates_other": "{{count}} rida olid juba Depoos.",
+    "seeVehicles": "Vaata sõidukeid",
+    "export": {
+      "title": "Eksport",
+      "description": "Teie sõidukid, tähtajad, kirjed ja probleemid, ilma fotode ja failideta. Depoo oskab neid tabeleid ka tagasi lugeda.",
+      "csv": "Või üks nimekiri CSV-failina",
+      "empty": "Eksportida pole veel midagi."
+    },
+    "errors": {
+      "tooLarge": "Fail on suurem kui 10 MB.",
+      "oldExcel": "See on vana Exceli fail (.xls) või parooliga kaitstud. Salvestage see paroolita .xlsx-failina ja proovige uuesti.",
+      "unreadable": "Faili ei õnnestunud lugeda. Salvestage see uuesti .xlsx-, .ods- või CSV-failina ja proovige veel kord.",
+      "wrongType": "Valige Exceli (.xlsx), OpenDocumenti (.ods) või CSV-fail.",
+      "empty": "Fail on tühi.",
+      "tooMany": "Korraga saab importida kuni 2000 sõidukit, 20 000 kirjet ja 10 000 probleemi. Jagage fail osadeks.",
+      "save": "Import ebaõnnestus. Midagi ei salvestatud."
+    },
+    "needCountry_one": "{{count}} sõidukil pole failis riiki. Valige see siin.",
+    "needCountry_other": "{{count}} sõidukil pole failis riiki. Valige see siin.",
+    "everything": {
+      "title": "Kõik teie konto andmed",
+      "description": "Üks .zip-fail, milles on konto andmed, kõik nimekirjad tabelina ning kõik üleslaaditud fotod ja failid. Kui faile on palju, võib see veidi aega võtta."
+    },
+    "account": {
+      "title": "Konto",
+      "confirmed": "E-post kinnitatud",
+      "created": "Loodud"
+    },
+    "files": {
+      "title": "Failid",
+      "path": "Fail",
+      "added": "Lisatud",
+      "attachedTo": "Seotud",
+      "missing": "{{name}} (hoidlast ei leitud)"
+    }
+  },
+  "meta": {
+    "home": "Kõik sõidukid koos seisundi, järgmise tähtaja ja lahtiste probleemidega.",
+    "vehicle": "Sõiduki {{name}} ({{plate}}) tähtajad, kulud, hoolduskirjed, probleemid ja failid.",
+    "edit": "Muutke sõiduki {{name}} andmeid, tähtaegu, kindlustust ja liisingut.",
+    "new": "Lisage sõiduk koos registreerimisnumbri, tähtaegade ja kindlustusega.",
+    "login": "Logige Depoosse sisse, et näha oma sõidukeid, tähtaegu ja hooldusajalugu.",
+    "register": "Looge Depoo konto, et hoida silma peal sõidukitel, tähtaegadel, hooldusajalool ja kuludel.",
+    "notFound": "Seda lehte ei ole olemas.",
+    "account": "Muutke oma andmeid, e-posti, parooli või meeldetuletusi või kustutage konto.",
+    "forgot": "Küsige link Depoo uue parooli valimiseks.",
+    "reset": "Valige oma Depoo kontole uus parool.",
+    "confirm": "Kinnitage oma Depoo konto e-posti aadress."
+  },
+  "costs": {
+    "period": "Ajavahemik",
+    "recent": "Tänasest tagasi",
+    "calendar": "Kalendri järgi",
+    "periods": {
+      "1m": "Viimane kuu",
+      "3m": "Viimased 3 kuud",
+      "6m": "Viimased 6 kuud",
+      "12m": "Viimased 12 kuud",
+      "thisQuarter": "See kvartal",
+      "lastQuarter": "Eelmine kvartal",
+      "thisYear": "See aasta",
+      "lastYear": "Eelmine aasta",
+      "all": "Kogu aeg"
+    },
+    "work": "Hooldus ja remont",
+    "recordCount_one": "{{count}} kirje",
+    "recordCount_other": "{{count}} kirjet",
+    "latest": "Viimased kirjed",
+    "noRecords": "Kirjeid veel pole.",
+    "noneInPeriod": "Sel ajal kirjeid pole.",
+    "allRecords_one": "Kõik kirjed ({{count}})",
+    "allRecords_other": "Kõik kirjed ({{count}})"
+  },
+  "picker": {
+    "filter": "Näita",
+    "all": "Kõik",
+    "unused": "Sidumata",
+    "usedIn": "Seotud: {{name}}",
+    "none": "Midagi ei leitud.",
+    "results_one": "{{count}} tulemus",
+    "results_other": "{{count}} tulemust",
+    "apply": "Valmis",
+    "detach": "Eemalda {{name}}",
+    "filesTitle": "Vali failid",
+    "chooseFiles": "Vali üleslaaditutest ({{count}})",
+    "chooseRecords": "Vali kirjed",
+    "searchRecords": "Otsige tööd, kuupäeva või summat…"
+  },
+  "email": {
+    "footer": "Saatis Depoo aadressil {{host}}",
+    "linkHint": "Kui nupp ei tööta, avage see aadress:",
+    "reset": {
+      "subject": "Valige uus Depoo parool",
+      "title": "Valige uus parool",
+      "text": "Keegi küsis sellele Depoo kontole uut parooli. Link töötab ühe korra ja kehtib 1 tunni.",
+      "button": "Vali parool",
+      "note": "Kui see ei olnud teie, jätke kiri tähelepanuta. Teie parool ei muutu."
+    },
+    "confirm": {
+      "subject": "Kinnitage oma e-post Depoos",
+      "title": "Kinnitage oma e-post",
+      "text": "Kinnitage, et see aadress on teie oma, et paroolilingid ja tähtaegade meeldetuletused teieni jõuaksid. Link kehtib 3 päeva.",
+      "button": "Kinnita e-post",
+      "note": "Kui te ei loonud Depoo kontot, jätke kiri tähelepanuta."
+    },
+    "changed": {
+      "subject": "Teie Depoo parool on muudetud",
+      "title": "Teie parool on muudetud",
+      "text": "Kõik teised seadmed on välja logitud. Kui muutsite parooli ise, ei ole vaja midagi teha.",
+      "button": "Lähtesta parool",
+      "note": "Kui see ei olnud teie, lähtestage parool kohe."
+    },
+    "moved": {
+      "subject": "Teie Depoo e-post on muudetud",
+      "title": "Teie e-post on muudetud",
+      "text": "Teie Depoo konto kasutab nüüd teist e-posti aadressi ja selle aadressiga enam sisse logida ei saa. Kui muutsite selle ise, ei ole vaja midagi teha.",
+      "button": "Ava Depoo",
+      "note": "Kui see ei olnud teie, võtke kohe ühendust selle Depoo haldajaga."
+    },
+    "reminders": {
+      "subject_one": "{{count}} tähtaeg vajab tähelepanu",
+      "subject_other": "{{count}} tähtaega vajab tähelepanu",
+      "title": "Tähelepanu vajavad tähtajad",
+      "text": "Need on möödas või lähenevad.",
+      "button": "Ava Depoo",
+      "note": "Liiga vara või liiga palju?",
+      "change": "Muuda meeldetuletusi"
+    },
+    "test": {
+      "subject": "Depoo testkiri",
+      "title": "E-post töötab",
+      "text": "See Depoo saab saata paroolilinke ja tähtaegade meeldetuletusi."
+    }
+  }
+}

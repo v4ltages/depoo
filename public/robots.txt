@@ -1,0 +1,5 @@
+# Only the sign-in pages are public; everything else needs an account.
+User-agent: *
+Disallow: /api/
+Disallow: /vehicles/
+Disallow: /data

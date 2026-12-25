@@ -1,0 +1,15 @@
+# Never copied into the image: secrets, uploads and what the build makes itself.
+.env
+.env.*
+.git
+.tanstack
+.vscode
+.DS_Store
+**/.DS_Store
+node_modules
+dist
+uploads
+backups
+design
+docs
+*.sql

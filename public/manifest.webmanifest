@@ -1,0 +1,14 @@
+{
+  "name": "Depoo",
+  "short_name": "Depoo",
+  "description": "Fleet maintenance records for every business",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe8",
+  "theme_color": "#f3efe8",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

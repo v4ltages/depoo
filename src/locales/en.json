@@ -1,0 +1,853 @@
+{
+  "common": {
+    "appName": "Depoo",
+    "tagline": "Fleet maintenance records for every business",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading...",
+    "backToFleet": "Back to fleet",
+    "notFound": "Page not found",
+    "notFoundDesc": "The page you're looking for doesn't exist.",
+    "download": "Download",
+    "close": "Close",
+    "selectedCount": "{{count}} selected",
+    "confirmTitle": "Are you sure?",
+    "language": "Language",
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "auto": "Same as device"
+    },
+    "remove": "Remove",
+    "skipToContent": "Skip to content",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "The page could not be shown. What you have saved is safe.",
+    "tryAgain": "Try again"
+  },
+  "nav": {
+    "sign_in": "Sign in",
+    "sign_up": "Sign up",
+    "sign_out": "Sign out",
+    "fleet": "Fleet",
+    "label": "Main",
+    "privacy": "Privacy"
+  },
+  "dashboard": {
+    "heading": "Vehicles",
+    "addVehicle": "Add vehicle",
+    "noVehicles": "No vehicles yet",
+    "noVehiclesDesc": "Add your first vehicle to start tracking your fleet.",
+    "table": {
+      "vehicle": "Vehicle",
+      "year": "Year",
+      "leasing": "Leasing",
+      "nextService": "Next service",
+      "search": "Search name, plate or notes",
+      "noResults": "No vehicles match your search and filter",
+      "showingCount": "Showing {{shown}} of {{total}} vehicles",
+      "totalKm": "Mileage",
+      "nextDeadline": "Next deadline",
+      "clearSearch": "Clear filters",
+      "actions": "Actions",
+      "viewDetails": "View details",
+      "relative": {
+        "inDays": "in {{count}} days",
+        "overdue": "{{count}} days overdue",
+        "today": "today",
+        "tomorrow": "tomorrow"
+      },
+      "insurance": "Insurance",
+      "until": "until {{date}}",
+      "policies": {
+        "kasko": "Kasko",
+        "traffic": "Traffic"
+      }
+    },
+    "attention": {
+      "heading": "Needs attention",
+      "severity": "{{severity}} issue",
+      "all": "Show all {{count}}",
+      "less": "Show less"
+    },
+    "fleetHeading": "All vehicles",
+    "leasingLine": "leasing {{amount}} / month",
+    "board": {
+      "status": "Fleet status",
+      "ok": "Ready",
+      "soon": "Due soon",
+      "overdue": "Overdue",
+      "service": "In service",
+      "open": "No dates set",
+      "noDeadlines": "No deadlines set",
+      "more": "+{{count}} more",
+      "issue": "Open issue"
+    },
+    "views": {
+      "label": "View",
+      "board": "Bays",
+      "table": "Table"
+    },
+    "importInstead": "Import from Excel"
+  },
+  "vehicle": {
+    "fields": {
+      "name": "Vehicle name",
+      "nameRequired": "Vehicle name *",
+      "licensePlate": "Registration",
+      "licensePlateRequired": "Registration *",
+      "country": "Country",
+      "year": "Year",
+      "odometerKm": "Mileage ({{unit}})",
+      "countryRequired": "Country *"
+    },
+    "tabs": {
+      "info": "Info",
+      "records": "Records",
+      "issues": "Issues",
+      "documents": "Files",
+      "listLabel": "Vehicle sections"
+    },
+    "sections": {
+      "basicInfo": "Basic info",
+      "leasing": "Leasing",
+      "costs": "Costs",
+      "notes": "Notes"
+    },
+    "leasing": {
+      "endDate": "End date",
+      "residualValue": "Residual value (€)",
+      "amount": "Leasing payment (€)"
+    },
+    "insurance": {
+      "paymentPeriod": "Payment period",
+      "periodYear": "Yearly",
+      "periodQuarter": "Quarterly",
+      "periodMonth": "Monthly"
+    },
+    "notes_placeholder": "Additional notes..."
+  },
+  "vehicleForm": {
+    "add": "Add vehicle",
+    "edit": "Edit: {{name}}",
+    "saveVehicle": "Save vehicle",
+    "editing": "Editing",
+    "saveChanges": "Save changes",
+    "saving": "Saving...",
+    "saveError": "Could not save the vehicle.",
+    "countries": {
+      "eu": "European Union",
+      "other": "All other countries",
+      "select": "Select country"
+    },
+    "placeholders": {
+      "name": "e.g. Volvo 452 FPX",
+      "plate": "e.g. 123 ABC",
+      "year": "e.g. 2024"
+    },
+    "newVehicle": "New vehicle",
+    "deadlinesHint": "Due by a date, a mileage or both: whichever comes first.",
+    "changes_one": "{{count}} unsaved change",
+    "changes_other": "{{count}} unsaved changes",
+    "noChanges": "No changes yet",
+    "requiredHint": "Fields marked * are required; everything else can wait.",
+    "confirmSave": "You changed:\n{{fields}}",
+    "leave": "You have unsaved changes. Leave without saving?",
+    "fields": {
+      "mileage": "Mileage",
+      "leasingPeriod": "Leasing period",
+      "kaskoAmount": "Comprehensive insurance",
+      "kaskoPeriod": "Comprehensive period",
+      "trafficAmount": "Traffic insurance",
+      "trafficPeriod": "Traffic insurance period",
+      "type": "Vehicle type"
+    },
+    "addDeadline": "Add deadline",
+    "customName": "Deadline name",
+    "customOption": "Other…",
+    "dueDate": "Due date",
+    "dueKm": "Due at mileage ({{unit}})",
+    "noDeadlines": "No deadlines yet.",
+    "orAt": "or at",
+    "removeDeadline": "Remove {{label}}",
+    "types": {
+      "car": "Car",
+      "van": "Van",
+      "truck": "Truck",
+      "bus": "Bus"
+    },
+    "insurance": {
+      "amount": "Premium (€)",
+      "expiry": "Expires"
+    },
+    "service": {
+      "title": "Service plan",
+      "everyKm": "Every ({{unit}})",
+      "everyMonths": "Every (months)",
+      "kmPlaceholder": "30000",
+      "last": "Last service",
+      "noneLogged": "None logged yet",
+      "next": "Next service",
+      "atKm": "at {{distance}}",
+      "byDate": "by {{date}}",
+      "or": "or",
+      "estimate": "At current usage",
+      "usage": "{{distance}}/day",
+      "fixed": "A fixed service date is set in the deadlines above; it replaces the plan.",
+      "needsLast": "Add a service record (tick “scheduled service”) to start counting.",
+      "hint": "Set an interval and Depoo works out the next service from your records and how much the vehicle is driven."
+    },
+    "leaveAction": "Leave without saving",
+    "moreDetails": "Add more details",
+    "moreHint": "Service plan, kasko, leasing and notes",
+    "errors_one": "{{count}} field needs fixing",
+    "errors_other": "{{count}} fields need fixing",
+    "mileage": {
+      "lower": "The new mileage is lower than before. Check it for a typo.",
+      "higher": "The new mileage is more than double. Check it for a typo."
+    },
+    "hints": {
+      "mileage": "Used to work out when mileage-based deadlines are due.",
+      "residualValue": "The amount left to pay when the contract ends.",
+      "traffic": "Compulsory cover for damage to others.",
+      "kasko": "Voluntary cover for damage to your own vehicle."
+    }
+  },
+  "vehicleDetail": {
+    "confirmDelete": "Delete {{name}} ({{plate}})? Its records, issues and files are deleted too.",
+    "daysOverdue": "{{days}}d overdue",
+    "daysLeft": "{{days}}d left",
+    "deadlines": "Deadlines",
+    "addDate": "Add date",
+    "residualValue": "Residual value",
+    "deleteError": "Could not delete the vehicle.",
+    "odometer": "Mileage",
+    "odometerAsOf": "as of {{date}}",
+    "totalCosts": "Total",
+    "perYear": "/ year",
+    "perQuarter": "/ quarter",
+    "perMonth": "/ month",
+    "backToVehicle": "Back to vehicle",
+    "menuLabel": "More actions",
+    "noDetailsTitle": "No details yet",
+    "noDetailsDesc": "Add leasing, insurance and maintenance information to keep track of important dates.",
+    "addDetails": "Add details",
+    "fromPlan": "from service plan",
+    "updateOdometer": "Update mileage",
+    "confirmLowerOdometer": "{{value}} is lower than the current mileage ({{distance}}). Save it anyway?",
+    "setPlan": "Set interval",
+    "planWaiting": "Next service: log the last one to start counting",
+    "logService": "Log service",
+    "confirmHigherOdometer": "{{value}} is more than double the current mileage ({{distance}}). Save it anyway?",
+    "confirmRemoveDeadline": "Remove “{{name}}” from this vehicle’s deadlines?",
+    "addOdometer": "Add mileage",
+    "quick": {
+      "service": "Service",
+      "mileage": "Mileage",
+      "issue": "Issue"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "createOne": "Create one",
+      "error": "Login failed",
+      "subtitle": "Sign in to manage your fleet",
+      "forgot": "Forgot password?"
+    },
+    "register": {
+      "title": "Create account",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "error": "Registration failed",
+      "subtitle": "One login for your whole fleet",
+      "accountType": "Account type",
+      "company": "Company",
+      "person": "Private person",
+      "companyName": "Company name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "passwordHint": "At least 8 characters.",
+      "vatNumber": "VAT number (optional)"
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "brand": {
+      "ok": "Closed door: in the depot, nothing due.",
+      "soon": "One red slat: a deadline within 30 days.",
+      "overdue": "All slats red: a deadline has passed.",
+      "service": "Half open: being worked on.",
+      "footer": "Self-hostable · open source · made in Estonia",
+      "issue": "Middle slat red: something needs fixing."
+    },
+    "closed": {
+      "title": "Sign-up is closed",
+      "description": "This Depoo is private. Ask the person who runs it for an account."
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we will send you a link to choose a new one.",
+      "submit": "Send link",
+      "submitting": "Sending...",
+      "sentTitle": "Check your email",
+      "sent": "If {{email}} has an account here, a link is on its way. It works for 1 hour.",
+      "spam": "Nothing there? Look in the spam folder.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "You will be signed in here and signed out everywhere else.",
+      "submit": "Save password",
+      "submitting": "Saving...",
+      "again": "Get a new link"
+    },
+    "confirm": {
+      "title": "Confirm your email",
+      "description": "Is {{email}} your address?",
+      "submit": "Yes, confirm",
+      "doneTitle": "Email confirmed",
+      "done": "Password links and deadline reminders will reach you at this address.",
+      "open": "Open Depoo",
+      "again": "Sign in to get a new link"
+    },
+    "expired": {
+      "title": "This link no longer works",
+      "description": "It has expired or was already used."
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid": "Invalid value",
+    "invalidDate": "Invalid date (YYYY-MM-DD)",
+    "invalidMoney": "Invalid amount (e.g. 123.45)",
+    "invalidYear": "Year must be between 1900 and 2099",
+    "invalidPeriod": "Select a valid payment period",
+    "invalidCountry": "Select a valid country",
+    "invalidEmail": "Enter a valid email address",
+    "invalidId": "Invalid identifier",
+    "passwordMinLength": "Password must be at least 8 characters",
+    "passwordMismatch": "Passwords do not match",
+    "serviceOrder": "Next service must be on or after the last service",
+    "too_small": "Value is too short",
+    "too_big": "Value is too long",
+    "invalid_format": "Invalid format",
+    "invalid_type": "Invalid value",
+    "invalid_value": "Invalid value",
+    "invalidOdometer": "Enter a whole number, 0 or more",
+    "odometerTooLow": "Mileage cannot be lower than the vehicle's current mileage",
+    "resolvedBeforeReported": "Resolution date cannot be before the reported date",
+    "tooLong": "Too long (max 200 characters)",
+    "invalidNumber": "Enter a whole number above 0",
+    "implausibleYear": "Check the year: use four digits, e.g. 2027",
+    "deadlineNeedsDue": "Add a date or a mileage",
+    "duplicatePlate": "You already have a vehicle with this registration",
+    "badCredentials": "Wrong email or password",
+    "emailTaken": "An account with this email already exists",
+    "tooManyLogins": "Too many failed attempts. Try again in 15 minutes.",
+    "tooManyAccounts": "Too many new accounts from your network. Try again in an hour.",
+    "registrationClosed": "Sign-up is closed",
+    "serverError": "Something went wrong. Please try again.",
+    "busy": "The server is busy. Try again in a moment.",
+    "passwordTooLong": "Password is too long (72 characters at most)",
+    "wrongPassword": "Wrong password",
+    "invalidVat": "Check the VAT number: it starts with the country code, e.g. EE123456789",
+    "linkExpired": "This link has expired or was already used. Get a new one.",
+    "tooManyEmails": "Too many emails requested. Try again in an hour."
+  },
+  "placeholders": {
+    "email": "you@example.com",
+    "password": "Your password",
+    "passwordRepeat": "Repeat your password",
+    "money": "0.00",
+    "odometer": "e.g. 125000",
+    "companyName": "e.g. Northway Logistics Ltd",
+    "firstName": "e.g. Mari",
+    "lastName": "e.g. Tamm"
+  },
+  "footer": {
+    "copyright": "© {{year}} v4ltages. Depoo is free software under the AGPL-3.0 license, without any warranty.",
+    "sourceCode": "Source code",
+    "readLicense": "Read the AGPL-3.0",
+    "logoLicense": "Terms for the logo",
+    "openSource": "Open-source licenses"
+  },
+  "licenses": {
+    "title": "Open-source licenses",
+    "intro": "Depoo is built on the shoulders of the open-source community. This page lists the open-source libraries used to create it.",
+    "thankYou": "A heartfelt thank you to every developer and maintainer who contributes their time and knowledge to open source. Your work makes projects like this possible.",
+    "runtime": "Runtime libraries",
+    "devTools": "Development tools",
+    "note": "Versions listed reflect the dependencies at the time of the latest release. Each library remains the property of its respective authors and is licensed under the terms shown above.",
+    "fullTexts": "Full license texts of the libraries and fonts"
+  },
+  "documents": {
+    "uploading": "Uploading...",
+    "deleteConfirm": "Delete “{{name}}”?",
+    "deleteConfirmLinked": "Delete “{{name}}”? It is linked to {{issues}} issue(s) and {{records}} record(s); those links will be removed.",
+    "viewFile": "View {{name}}",
+    "previewNotAvailable": "Preview not available for this file type",
+    "previewError": "Could not load preview",
+    "tooLarge": "{{name}} is larger than the 10 MB limit",
+    "loadError": "Could not load documents.",
+    "uploadError": "Upload failed. Please try again.",
+    "deleteError": "Could not delete the document.",
+    "downloadError": "Could not download the document.",
+    "dropToAttach": "or drop files here",
+    "uploadAndLink": "Add photo or file",
+    "empty": "No documents yet — upload your first file.",
+    "searchPlaceholder": "Search files, receipts, linked work…",
+    "showingCount": "Showing {{shown}} of {{total}}",
+    "rename": "Rename {{name}}",
+    "actionsMenu": "File actions: {{name}}",
+    "renameError": "Could not rename the document.",
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "name": "Name (A-Z)"
+    },
+    "filters": {
+      "label": "Filter documents",
+      "all": "All",
+      "linked": "Linked",
+      "unlinked": "Not linked",
+      "noResults": "No documents match this filter.",
+      "clear": "Clear",
+      "anyLink": "All files"
+    },
+    "upload": "Upload",
+    "dropOverlay": "Drop files to upload",
+    "emptyTitle": "Upload receipts, invoices and photos",
+    "emptyHint": "Drop files here or click to choose. PDFs and photos up to 10 MB. Snap a receipt with your phone and it lands here.",
+    "renameShort": "Rename",
+    "kinds": {
+      "label": "File type",
+      "all": "All",
+      "image": "Photos",
+      "pdf": "PDF",
+      "other": "Other"
+    }
+  },
+  "records": {
+    "add": "Add record",
+    "actionsMenu": "Record actions: {{description}}",
+    "odometerConfirm": "The entered mileage is much higher than the vehicle's current reading. Save anyway?",
+    "addTitle": "New record",
+    "editTitle": "Edit record",
+    "description": "What was done *",
+    "descriptionPlaceholder": "e.g. Replaced oil and filters",
+    "date": "Date",
+    "documents": "Receipts and files",
+    "save": "Save record",
+    "saving": "Saving...",
+    "downloadDocument": "Download {{name}}",
+    "none": "No records yet.",
+    "deleteConfirm": "Delete “{{description}}”?",
+    "loadError": "Could not load records.",
+    "saveError": "Could not save the record.",
+    "deleteError": "Could not delete the record.",
+    "odometer": "Odometer ({{unit}})",
+    "cost": "Cost (€)",
+    "createdAt": "Created {{date}}",
+    "updateVehicleOdometer": "Update vehicle total mileage",
+    "searchPlaceholder": "Search records",
+    "showingCount": "Showing {{shown}} of {{total}}",
+    "noResults": "No records match your search.",
+    "clearSearch": "Clear",
+    "totalCost": "Total: {{amount}}",
+    "yearCount_one": "{{count}} record",
+    "yearCount_other": "{{count}} records",
+    "isService": "This was a scheduled service (counts towards the next one)",
+    "serviceTag": "Service",
+    "serviceNeedsKm": "The service plan counts mileage, so add the reading"
+  },
+  "issues": {
+    "add": "Report issue",
+    "actionsMenu": "Issue actions: {{title}}",
+    "addTitle": "New issue",
+    "editTitle": "Edit issue",
+    "title": "What is wrong *",
+    "titlePlaceholder": "e.g. Rattle from front suspension",
+    "description": "Details",
+    "descriptionPlaceholder": "Describe the issue, when it happens, ...",
+    "severity": "Severity",
+    "status": "Status",
+    "reportedOn": "Reported",
+    "resolvedOn": "Resolved",
+    "odometer": "Odometer ({{unit}})",
+    "updateVehicleOdometer": "Update vehicle total mileage",
+    "documents": "Photos and files",
+    "records": "Repair records that resolve it",
+    "noRecords": "No records yet",
+    "resolvedBy": "Resolved by",
+    "save": "Save issue",
+    "saving": "Saving...",
+    "none": "No issues reported.",
+    "deleteConfirm": "Delete “{{title}}”?",
+    "loadError": "Could not load issues.",
+    "saveError": "Could not save the issue.",
+    "deleteError": "Could not delete the issue.",
+    "downloadDocument": "Download {{name}}",
+    "filters": {
+      "search": "Search issues",
+      "all": "All",
+      "open": "Filters",
+      "done": "Done",
+      "clear": "Clear filters",
+      "showingCount": "Showing {{shown}} of {{total}}",
+      "noResults": "No issues match these filters."
+    },
+    "severities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "statuses": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "views": {
+      "label": "Show issues",
+      "active": "Open",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "noneIn": {
+      "active": "No open issues.",
+      "closed": "No closed issues.",
+      "all": "No issues reported."
+    },
+    "showAll": "Show all",
+    "markResolved": "Mark resolved",
+    "resolveConfirm": "Mark “{{title}}” as resolved today?"
+  },
+  "deadlines": {
+    "kmLeft": "{{distance}} left",
+    "kmOver": "{{distance}} over",
+    "kinds": {
+      "inspection": "Inspection",
+      "recertification": "Recertification",
+      "service": "Service",
+      "tachograph": "Tachograph calibration",
+      "adr": "ADR approval",
+      "vehicleTax": "Vehicle tax",
+      "warranty": "Warranty",
+      "fireExtinguisher": "Fire extinguisher",
+      "custom": "Other",
+      "kasko": "Kasko",
+      "traffic": "Traffic insurance",
+      "leasingEnd": "Lease end"
+    },
+    "needsMileage": "mileage needed"
+  },
+  "account": {
+    "label": "Account",
+    "distanceUnit": "Distance unit",
+    "km": "Kilometres (km)",
+    "mi": "Miles (mi)",
+    "error": "Could not save the unit.",
+    "title": "Password and account",
+    "signOutError": "Could not sign out. Please try again.",
+    "password": {
+      "title": "Change password",
+      "description": "All other devices signed in to this account are signed out.",
+      "current": "Current password",
+      "new": "New password",
+      "repeat": "Repeat new password",
+      "submit": "Change password",
+      "saved": "Password changed. Other devices are signed out."
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Deletes the account with all its vehicles, records, issues and files. This cannot be undone.",
+      "exportFirst": "Export your data first",
+      "password": "Password",
+      "submit": "Delete account",
+      "confirmTitle": "Delete this account?",
+      "confirmMessage": "All vehicles, records, issues and files are deleted for good, for everyone who uses this login."
+    },
+    "company": {
+      "vatNumber": "VAT number",
+      "vatHint": "With the country code, e.g. EE123456789."
+    },
+    "details": {
+      "title": "Your details",
+      "saved": "Details saved."
+    },
+    "email": {
+      "title": "Change email",
+      "description": "You sign in with this address, and it gets your reminders and password links.",
+      "new": "New email",
+      "submit": "Change email",
+      "confirm": "Move this account to {{email}}? You will sign in with that address from now on.",
+      "saved": "Email changed. Sign in with {{email}} from now on.",
+      "savedConfirm": "Email changed. Open the link we sent to {{email}} to confirm it."
+    },
+    "confirmEmail": {
+      "text": "Confirm {{email}} to get deadline reminders by email.",
+      "submit": "Email me a link",
+      "sent": "Link sent to {{email}}. Nothing there? Look in the spam folder."
+    },
+    "reminders": {
+      "title": "Deadline reminders",
+      "description": "An email when a deadline comes near, and one more when it has passed.",
+      "off": "Off",
+      "days": "{{days}} days before",
+      "saved": "Reminders saved."
+    }
+  },
+  "transfer": {
+    "title": "Import and export",
+    "description": "Bring your vehicles and service history in from Excel, OpenDocument or CSV, or take everything out as a file.",
+    "templateFile": "depoo-template",
+    "yes": "Yes",
+    "no": "No",
+    "row": "Row",
+    "place": "{{sheet}}, row {{row}}:",
+    "preview": "{{sheet}}: first rows, as they will be saved",
+    "kinds": {
+      "vehicles": "Vehicles",
+      "deadlines": "Other deadlines",
+      "records": "Records",
+      "issues": "Issues"
+    },
+    "periods": {
+      "year": "Year",
+      "quarter": "Quarter",
+      "month": "Month"
+    },
+    "fields": {
+      "plate": "Registration",
+      "model": "Model (added to the name)",
+      "nextService": "Next service",
+      "nextServiceKm": "Next service at",
+      "warrantyKm": "Warranty until",
+      "lastServiceKm": "Last service at",
+      "serviceIntervalKm": "Service every",
+      "serviceIntervalMonths": "Service every (months)",
+      "trafficExpiry": "Traffic insurance expires",
+      "trafficAmount": "Traffic insurance premium",
+      "trafficPeriod": "Traffic insurance period",
+      "kaskoExpiry": "Kasko expires",
+      "kaskoAmount": "Kasko premium",
+      "kaskoPeriod": "Kasko period",
+      "leasingAmount": "Leasing payment",
+      "leasingPeriod": "Leasing period",
+      "deadlineName": "Deadline name",
+      "dueKm": "Due at",
+      "work": "What was done",
+      "cost": "Cost",
+      "isService": "Scheduled service",
+      "issue": "What is wrong",
+      "repairs": "Repairs"
+    },
+    "import": {
+      "title": "Import",
+      "description": "Vehicles you already have in Depoo are never changed. They only get the records and issues they are missing.",
+      "hint": "Choose an Excel (.xlsx), OpenDocument (.ods) or CSV file, or drop it here. Any layout works: you check the columns before anything is saved.",
+      "choose": "Choose file",
+      "template": "Download template",
+      "check": "Check {{file}}",
+      "otherFile": "Choose another file",
+      "submit": "Import",
+      "saving": "Importing…"
+    },
+    "sheet": {
+      "kind": "These rows are",
+      "unit": "Distances are in",
+      "skip": "Do not import",
+      "columnsHint": "Choose what each column of your file means. Fields marked * are needed.",
+      "unnamed": "Column {{number}}",
+      "example": "e.g. {{value}}",
+      "skipped": "This sheet will not be imported. If it lists vehicles, records or issues, choose that above."
+    },
+    "defaults": {
+      "title": "When a vehicle has no value of its own",
+      "hint": "Used for rows where the file does not say the country or type.",
+      "keepRest": "Add the columns that are not imported to the vehicle’s notes"
+    },
+    "count": {
+      "vehicles_one": "{{count}} vehicle",
+      "vehicles_other": "{{count}} vehicles",
+      "records_one": "{{count}} record",
+      "records_other": "{{count}} records",
+      "issues_one": "{{count}} issue",
+      "issues_other": "{{count}} issues",
+      "rows_one": "{{count}} row",
+      "rows_other": "{{count}} rows"
+    },
+    "ready": "Ready to import: {{what}}.",
+    "nothingReady": "Nothing to import yet.",
+    "existing_one": "{{count}} vehicle is already in Depoo and stays as it is.",
+    "existing_other": "{{count}} vehicles are already in Depoo and stay as they are.",
+    "missingColumn": "{{sheet}}: choose the column for “{{field}}”.",
+    "leftOut_one": "{{count}} row will be left out",
+    "leftOut_other": "{{count}} rows will be left out",
+    "unread_one": "{{count}} value could not be read and will be left empty",
+    "unread_other": "{{count}} values could not be read and will be left empty",
+    "states": {
+      "existing": "Already in Depoo",
+      "left-out": "Left out"
+    },
+    "problems": {
+      "missing": "“{{field}}” is empty",
+      "plate": "“{{plate}}” is not a registration",
+      "twice": "Same registration as row {{row}}",
+      "unknownVehicle": "No vehicle “{{plate}}” in the file or in Depoo",
+      "unread": "{{field}}: “{{value}}”",
+      "serviceNoDate": "A scheduled service needs a date, so this is saved as an ordinary record"
+    },
+    "done": "Imported {{what}}.",
+    "nothingNew": "Nothing new to add.",
+    "duplicates_one": "{{count}} row was already in Depoo.",
+    "duplicates_other": "{{count}} rows were already in Depoo.",
+    "seeVehicles": "See your vehicles",
+    "export": {
+      "title": "Export",
+      "description": "Your vehicles, deadlines, records and issues, without photos and files. Depoo can read these spreadsheets back.",
+      "csv": "Or one list as CSV",
+      "empty": "There is nothing to export yet."
+    },
+    "errors": {
+      "tooLarge": "The file is larger than 10 MB.",
+      "oldExcel": "This is an old Excel file (.xls) or it has a password. Save it as .xlsx without a password and try again.",
+      "unreadable": "The file could not be read. Save it again as .xlsx, .ods or CSV and try once more.",
+      "wrongType": "Choose an Excel (.xlsx), OpenDocument (.ods) or CSV file.",
+      "empty": "The file is empty.",
+      "tooMany": "One import can add up to 2,000 vehicles, 20,000 records and 10,000 issues. Split the file and import it in parts.",
+      "save": "The import failed. Nothing was saved."
+    },
+    "needCountry_one": "{{count}} vehicle has no country in the file. Choose one here.",
+    "needCountry_other": "{{count}} vehicles have no country in the file. Choose one here.",
+    "everything": {
+      "title": "Everything in your account",
+      "description": "One .zip file with your account details, all lists in a spreadsheet, and every photo and file you uploaded. With many files it can take a while."
+    },
+    "account": {
+      "title": "Account",
+      "confirmed": "Email confirmed",
+      "created": "Created"
+    },
+    "files": {
+      "title": "Files",
+      "path": "File",
+      "added": "Added",
+      "attachedTo": "Attached to",
+      "missing": "{{name}} (not found in storage)"
+    }
+  },
+  "meta": {
+    "home": "Every vehicle with its status, next deadline and open issues.",
+    "vehicle": "Deadlines, costs, service records, issues and files of {{name}} ({{plate}}).",
+    "edit": "Change the details, deadlines, insurance and leasing of {{name}}.",
+    "new": "Add a vehicle with its registration, deadlines and insurance.",
+    "login": "Sign in to Depoo to see your vehicles, deadlines and service history.",
+    "register": "Create a Depoo account to keep track of your vehicles, deadlines, service history and costs.",
+    "notFound": "This page does not exist.",
+    "account": "Change your details, email, password or reminders, or delete your account.",
+    "forgot": "Get a link to choose a new Depoo password.",
+    "reset": "Choose a new password for your Depoo account.",
+    "confirm": "Confirm the email address of your Depoo account."
+  },
+  "costs": {
+    "period": "Period",
+    "recent": "Counting back from today",
+    "calendar": "Calendar",
+    "periods": {
+      "1m": "Past month",
+      "3m": "Past 3 months",
+      "6m": "Past 6 months",
+      "12m": "Past 12 months",
+      "thisQuarter": "This quarter",
+      "lastQuarter": "Last quarter",
+      "thisYear": "This year",
+      "lastYear": "Last year",
+      "all": "All time"
+    },
+    "work": "Service and repairs",
+    "recordCount_one": "{{count}} record",
+    "recordCount_other": "{{count}} records",
+    "latest": "Latest records",
+    "noRecords": "No records yet.",
+    "noneInPeriod": "No records in this period.",
+    "allRecords_one": "All records ({{count}})",
+    "allRecords_other": "All records ({{count}})"
+  },
+  "picker": {
+    "filter": "Show",
+    "all": "All",
+    "unused": "Not attached",
+    "usedIn": "In: {{name}}",
+    "none": "Nothing found.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "apply": "Done",
+    "detach": "Detach {{name}}",
+    "filesTitle": "Choose files",
+    "chooseFiles": "Choose from uploaded ({{count}})",
+    "chooseRecords": "Choose records",
+    "searchRecords": "Search work, date or cost…"
+  },
+  "email": {
+    "footer": "Sent by Depoo at {{host}}",
+    "linkHint": "If the button does not work, open this address:",
+    "reset": {
+      "subject": "Choose a new Depoo password",
+      "title": "Choose a new password",
+      "text": "Someone asked for a new password for this Depoo account. The link works once, for 1 hour.",
+      "button": "Choose a password",
+      "note": "If it was not you, ignore this email. Your password stays the same."
+    },
+    "confirm": {
+      "subject": "Confirm your email for Depoo",
+      "title": "Confirm your email",
+      "text": "Confirm that this address is yours, so password links and deadline reminders reach you. The link works for 3 days.",
+      "button": "Confirm email",
+      "note": "If you did not create a Depoo account, ignore this email."
+    },
+    "changed": {
+      "subject": "Your Depoo password was changed",
+      "title": "Your password was changed",
+      "text": "All other devices are signed out. If this was you, there is nothing to do.",
+      "button": "Reset password",
+      "note": "If it was not you, reset your password now."
+    },
+    "moved": {
+      "subject": "Your Depoo email was changed",
+      "title": "Your email was changed",
+      "text": "Your Depoo account now uses another email address, so this one no longer works for signing in. If this was you, there is nothing to do.",
+      "button": "Open Depoo",
+      "note": "If it was not you, contact the person who runs this Depoo right away."
+    },
+    "reminders": {
+      "subject_one": "{{count}} deadline needs attention",
+      "subject_other": "{{count}} deadlines need attention",
+      "title": "Deadlines that need attention",
+      "text": "These are overdue or due soon.",
+      "button": "Open Depoo",
+      "note": "Too early, or too many?",
+      "change": "Change reminders"
+    },
+    "test": {
+      "subject": "Depoo test email",
+      "title": "Email works",
+      "text": "This Depoo can send password links and deadline reminders."
+    }
+  }
+}
