@@ -26,13 +26,14 @@ Kui sisestate andmeid teiste inimeste, näiteks oma ettevõtte juhtide või klie
 
 ## Mida ja miks me säilitame
 
-| Mida                                                                    | Miks                                                   | Õiguslik alus (IKÜM)                                    |
-| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------- |
-| Nimi või ettevõtte nimi, soovi korral KMKR number, e-post, parooli räsi | Et teil oleks konto ja saaksite sisse logida           | Leping, artikli 6 lõike 1 punkt b                       |
-| Teie lisatud sõidukid, kulud, kirjed, probleemid, fotod ja failid       | Et pidada teie hooldustoimikut                         | Leping, artikli 6 lõike 1 punkt b                       |
-| Seaded, näiteks keel ja meeldetuletused                                 | Et Depoo töötaks nii, nagu soovite                     | Leping, artikli 6 lõike 1 punkt b                       |
-| Teie e-posti aadress meeldetuletuste, kinnitus- ja paroolilinkide jaoks | Et saata kirju, mida soovisite või vajate              | Leping, artikli 6 lõike 1 punkt b                       |
-| IP-aadress serveri mälus ja [meie veebiserveri logides]                 | Et takistada paroolide äraarvamist ja kaitsta serverit | Õigustatud huvi (turvalisus), artikli 6 lõike 1 punkt f |
+| Mida                                                                    | Miks                                                                  | Õiguslik alus (IKÜM)                                    |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
+| Nimi või ettevõtte nimi, soovi korral KMKR number, e-post, parooli räsi | Et teil oleks konto ja saaksite sisse logida                          | Leping, artikli 6 lõike 1 punkt b                       |
+| Teie lisatud sõidukid, kulud, kirjed, probleemid, fotod ja failid       | Et pidada teie hooldustoimikut                                        | Leping, artikli 6 lõike 1 punkt b                       |
+| Iga sisselogimise brauser, seadme liik ja viimane kasutus               | Et näeksite, kus olete sisse logitud, ja saaksite seadme välja logida | Leping, artikli 6 lõike 1 punkt b                       |
+| Seaded, näiteks keel ja meeldetuletused                                 | Et Depoo töötaks nii, nagu soovite                                    | Leping, artikli 6 lõike 1 punkt b                       |
+| Teie e-posti aadress meeldetuletuste, kinnitus- ja paroolilinkide jaoks | Et saata kirju, mida soovisite või vajate                             | Leping, artikli 6 lõike 1 punkt b                       |
+| IP-aadress serveri mälus ja [meie veebiserveri logides]                 | Et takistada paroolide äraarvamist ja kaitsta serverit                | Õigustatud huvi (turvalisus), artikli 6 lõike 1 punkt f |
 
 Konto jaoks on vaja nime ja e-posti aadressi. Ülejäänu lisamine on teie otsustada. Me ei jälgi teid, ei näita reklaami, ei müü andmeid ega tee teie kohta automaatseid otsuseid.
 

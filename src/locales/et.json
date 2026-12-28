@@ -610,6 +610,21 @@
       "off": "Väljas",
       "days": "{{days}} päeva enne",
       "saved": "Meeldetuletused on salvestatud."
+    },
+    "devices": {
+      "title": "Sisselogitud seadmed",
+      "description": "Kõik brauserid, mis on sellesse kontosse sisse logitud. Kas mõni on võõras? Logige see välja ja muutke parooli.",
+      "unknown": "Tundmatu seade",
+      "current": "See seade",
+      "lastUsed": "Viimati kasutatud {{date}}",
+      "signOut": "Logi välja",
+      "signOutDevice": "Logi välja: {{device}}",
+      "signedOut": "Välja logitud: {{device}}.",
+      "everywhere": "Logi kõikjal välja",
+      "confirmOne": "Kas logida välja {{device}}?",
+      "confirmOneText": "Selle kasutaja peab uuesti sisse logima.",
+      "confirmAll": "Kas logida kõikjal välja?",
+      "confirmAllText": "Kõik seadmed logitakse välja, ka see. Kõik, kes seda kontot kasutavad, peavad uuesti sisse logima."
     }
   },
   "transfer": {
@@ -761,7 +776,7 @@
     "login": "Logige Depoosse sisse, et näha oma sõidukeid, tähtaegu ja hooldusajalugu.",
     "register": "Looge Depoo konto, et hoida silma peal sõidukitel, tähtaegadel, hooldusajalool ja kuludel.",
     "notFound": "Seda lehte ei ole olemas.",
-    "account": "Muutke oma andmeid, e-posti, parooli või meeldetuletusi või kustutage konto.",
+    "account": "Muutke oma andmeid, e-posti, parooli või meeldetuletusi, vaadake, kus olete sisse logitud, või kustutage konto.",
     "forgot": "Küsige link Depoo uue parooli valimiseks.",
     "reset": "Valige oma Depoo kontole uus parool.",
     "confirm": "Kinnitage oma Depoo konto e-posti aadress."

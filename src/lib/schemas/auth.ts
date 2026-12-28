@@ -170,6 +170,9 @@ export const accountDetailsSchema = z
 
 export const changeEmailSchema = z.object({ email, password: currentPassword })
 
+/** One row in the list of signed-in devices. */
+export const deviceIdSchema = z.uuid({ error: 'validation.invalidId' })
+
 export const deleteAccountSchema = z.object({ password: currentPassword })
 
 export type AccountDetails = z.output<typeof accountDetailsSchema>

@@ -1,5 +1,10 @@
 import { revalidateLogic, useForm } from '@tanstack/react-form'
-import { Link, createFileRoute, redirect } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useRouter,
+} from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +14,7 @@ import ConfirmDialog from '#/components/ConfirmDialog'
 import ConfirmEmailNotice from '#/components/ConfirmEmailNotice'
 import DeadlineReminders from '#/components/DeadlineReminders'
 import PageMeta from '#/components/PageMeta'
+import SignedInDevices from '#/components/SignedInDevices'
 import { FormErrorBanner } from '#/components/form/FormErrorBanner'
 import { TextField } from '#/components/form/fields'
 import { Button } from '#/components/ui/button'
@@ -28,6 +34,11 @@ const changePassword = createServerFn({ method: 'POST' })
     return { success: true }
   })
 
+const getDevices = createServerFn({ method: 'GET' }).handler(async () => {
+  const { listDevices } = await import('#/lib/devices.server')
+  return listDevices()
+})
+
 const deleteAccount = createServerFn({ method: 'POST' })
   .validator(deleteAccountSchema)
   .handler(async ({ data }) => {
@@ -40,6 +51,7 @@ export const Route = createFileRoute('/account')({
   beforeLoad: ({ context }) => {
     if (!context.user) throw redirect({ to: '/login' })
   },
+  loader: () => getDevices(),
   component: AccountPage,
 })
 
@@ -47,6 +59,7 @@ function AccountPage() {
   const { t } = useTranslation()
   const user = useAuth()
   const { mailEnabled } = Route.useRouteContext()
+  const devices = Route.useLoaderData()
 
   return (
     <main className="page-wrap px-4 pt-8 pb-12">
@@ -111,6 +124,19 @@ function AccountPage() {
         </section>
 
         <section
+          aria-labelledby="devices-title"
+          className="mt-8 border-t border-border pt-8"
+        >
+          <h2 id="devices-title" className="text-xl">
+            {t('account.devices.title')}
+          </h2>
+          <p className="mt-1 mb-4 text-sm text-muted-foreground">
+            {t('account.devices.description')}
+          </p>
+          <SignedInDevices devices={devices} />
+        </section>
+
+        <section
           aria-labelledby="delete-title"
           className="mt-12 border-t border-border pt-8"
         >
@@ -132,6 +158,7 @@ function AccountPage() {
 
 function ChangePassword({ email }: { email: string }) {
   const { t } = useTranslation()
+  const router = useRouter()
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
 
@@ -154,6 +181,8 @@ function ChangePassword({ email }: { email: string }) {
         })
         formApi.reset()
         setSaved(true)
+        // The other devices are gone from the list.
+        await router.invalidate()
       } catch (err) {
         setError(serverErrorMessage(err, t) ?? t('validation.serverError'))
       }

@@ -263,6 +263,7 @@ Files are kept on the server, in the Docker volume `uploads`, unless you choose 
 
 - Ten wrong passwords for an account from one address pause login for 15 minutes.
 - A login lasts 7 days. Signing out ends it on that device; changing the password ends it on all others.
+- _Password and account_ lists the signed-in devices, to sign out one or all of them.
 - A password reset link works once, for an hour, and signs the account out everywhere.
 - An account can be deleted with everything in it, under _Password and account_.
 

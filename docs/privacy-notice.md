@@ -25,13 +25,14 @@ If you enter data about other people, such as the drivers or customers of your c
 
 ## What we keep and why
 
-| What                                                                     | Why                                                | Legal basis (GDPR)                           |
-| ------------------------------------------------------------------------ | -------------------------------------------------- | -------------------------------------------- |
-| Name or company name, VAT number if you give one, email, hashed password | To give you an account and let you sign in         | Contract, Article 6(1)(b)                    |
-| The vehicles, costs, records, issues, photos and files you add           | To keep your logbook                               | Contract, Article 6(1)(b)                    |
-| Settings, such as language and reminders                                 | To show Depoo the way you want it                  | Contract, Article 6(1)(b)                    |
-| Your email address, for reminders, confirmation links and password links | To send the messages you asked for or need         | Contract, Article 6(1)(b)                    |
-| IP address, in the server's memory and [in the logs of our web server]   | To stop password guessing and keep the server safe | Legitimate interest in security, Art 6(1)(f) |
+| What                                                                     | Why                                                               | Legal basis (GDPR)                           |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------- | -------------------------------------------- |
+| Name or company name, VAT number if you give one, email, hashed password | To give you an account and let you sign in                        | Contract, Article 6(1)(b)                    |
+| The vehicles, costs, records, issues, photos and files you add           | To keep your logbook                                              | Contract, Article 6(1)(b)                    |
+| The browser, type of device and last use of each sign-in                 | To show you where you are signed in, so you can sign out a device | Contract, Article 6(1)(b)                    |
+| Settings, such as language and reminders                                 | To show Depoo the way you want it                                 | Contract, Article 6(1)(b)                    |
+| Your email address, for reminders, confirmation links and password links | To send the messages you asked for or need                        | Contract, Article 6(1)(b)                    |
+| IP address, in the server's memory and [in the logs of our web server]   | To stop password guessing and keep the server safe                | Legitimate interest in security, Art 6(1)(f) |
 
 You need to give a name and an email address to have an account. The rest is up to you. We do not track you, show ads, sell data or make automated decisions about you.
 

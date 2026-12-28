@@ -3,14 +3,18 @@ import {
   deleteCookie,
   getCookie,
   getRequest,
+  getRequestHeader,
   setCookie,
 } from '@tanstack/react-start/server'
 import { and, eq, gt, lte, ne } from 'drizzle-orm'
 import { db } from '#/db/index'
 import { sessions } from '#/db/schema'
+import { deviceName } from '#/lib/device'
 
 const COOKIE_NAME = 'fleet_session'
 const MAX_AGE = 60 * 60 * 24 * 7
+/** How exact "last used" is, to not write to the database on every request. */
+const USED_EVERY = 60 * 60 * 1000
 const MIN_SECRET_LENGTH = 32
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 
@@ -57,10 +61,18 @@ async function findCurrent(): Promise<Current> {
   if (!id) return {}
   const session = await db.query.sessions.findFirst({
     where: and(eq(sessions.id, id), gt(sessions.expiresAt, new Date())),
-    columns: { id: true, userId: true },
+    columns: { id: true, userId: true, lastUsedAt: true },
   })
-  return session ?? {}
+  if (!session) return {}
+  if (Date.now() - (session.lastUsedAt?.getTime() ?? 0) > USED_EVERY)
+    await db.update(sessions).set(usedNow()).where(eq(sessions.id, session.id))
+  return { id: session.id, userId: session.userId }
 }
+
+const usedNow = () => ({
+  device: deviceName(getRequestHeader('user-agent')),
+  lastUsedAt: new Date(),
+})
 
 // One page asks several times who is signed in; look it up once per request.
 const perRequest = new WeakMap<Request, Promise<Current>>()
@@ -79,8 +91,8 @@ export async function useAppSession() {
   }
 
   return {
-    get data(): { userId?: string } {
-      return { userId: current.userId }
+    get data(): Current {
+      return { ...current }
     },
     /** Signs this browser in, replacing whoever was signed in here. */
     async start(userId: string) {
@@ -90,7 +102,7 @@ export async function useAppSession() {
       await db.delete(sessions).where(lte(sessions.expiresAt, new Date()))
       const [{ id }] = await db
         .insert(sessions)
-        .values({ userId, expiresAt })
+        .values({ userId, expiresAt, ...usedNow() })
         .returning({ id: sessions.id })
       setCookie(COOKIE_NAME, `${id}.${sign(id)}`, {
         ...cookieOptions,

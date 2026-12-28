@@ -610,6 +610,21 @@
       "off": "Off",
       "days": "{{days}} days before",
       "saved": "Reminders saved."
+    },
+    "devices": {
+      "title": "Signed-in devices",
+      "description": "Every browser signed in to this account. Do you see one you do not know? Sign it out and change the password.",
+      "unknown": "Unknown device",
+      "current": "This device",
+      "lastUsed": "Last used {{date}}",
+      "signOut": "Sign out",
+      "signOutDevice": "Sign out {{device}}",
+      "signedOut": "{{device}} is signed out.",
+      "everywhere": "Sign out everywhere",
+      "confirmOne": "Sign out {{device}}?",
+      "confirmOneText": "Whoever uses it has to sign in again.",
+      "confirmAll": "Sign out everywhere?",
+      "confirmAllText": "All devices are signed out, this one too. Everyone who uses this login has to sign in again."
     }
   },
   "transfer": {
@@ -761,7 +776,7 @@
     "login": "Sign in to Depoo to see your vehicles, deadlines and service history.",
     "register": "Create a Depoo account to keep track of your vehicles, deadlines, service history and costs.",
     "notFound": "This page does not exist.",
-    "account": "Change your details, email, password or reminders, or delete your account.",
+    "account": "Change your details, email, password or reminders, see where you are signed in, or delete your account.",
     "forgot": "Get a link to choose a new Depoo password.",
     "reset": "Choose a new password for your Depoo account.",
     "confirm": "Confirm the email address of your Depoo account."
