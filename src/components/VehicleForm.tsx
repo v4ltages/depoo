@@ -38,6 +38,7 @@ import { mileageJump } from '#/lib/mileage'
 import type { DistanceUnit } from '#/lib/auth-context'
 import {
   KM_KINDS,
+  OPTIONAL_KINDS,
   STORED_KINDS,
   SUGGESTED_KINDS,
   VEHICLE_TYPES,
@@ -503,9 +504,10 @@ export default function VehicleForm({
       ? values.vehicleType
       : 'car'
   ) as VehicleType
-  const suggestions = SUGGESTED_KINDS[vehicleType].filter(
-    (kind) => !presentKinds.has(kind),
-  )
+  const suggestions = [
+    ...SUGGESTED_KINDS[vehicleType],
+    ...(OPTIONAL_KINDS[vehicleType] ?? []),
+  ].filter((kind) => !presentKinds.has(kind))
   const addable = STORED_KINDS.filter(
     (kind) => kind === 'custom' || !presentKinds.has(kind),
   )

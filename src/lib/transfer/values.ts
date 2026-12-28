@@ -121,6 +121,18 @@ function dictionaries() {
       van: ['kaubik', 'n1', 'light commercial', 'vaikebuss', 'minivan'],
       truck: ['lorry', 'veok', 'veoauto', 'n2', 'n3', 'hgv', 'sadulveok'],
       bus: ['coach', 'buss', 'm2', 'm3'],
+      trailer: [
+        'semi trailer',
+        'semitrailer',
+        'poolhaagis',
+        'kerghaagis',
+        'jarelhaagis',
+        'taishaagis',
+        'o1',
+        'o2',
+        'o3',
+        'o4',
+      ],
     }),
     severity: words(ISSUE_SEVERITIES, (value) => `issues.severities.${value}`),
     status: words(ISSUE_STATUSES, (value) => `issues.statuses.${value}`, {

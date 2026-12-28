@@ -147,8 +147,10 @@ Every vehicle has one status, shown as the state of its bay door.
   ("≈ 8 Feb 2027"). A fixed service deadline replaces the plan.
 - Due soon means within **30 days** or **1,500 km**, the estimate included.
   The text shows whichever measure decides: "12d left" or "300 km over".
-- Each vehicle type suggests deadlines (trucks: tachograph; buses also a fire
-  extinguisher). Suggestions are chips to add, never required fields.
+- Each vehicle type suggests deadlines (all: inspection; trucks and buses:
+  tachograph). Suggestions are chips to add, never required fields. A fire
+  extinguisher is optional for buses and trailers: a chip in the form, but never
+  shown as missing.
 - Tyre changes are not deadlines. They are records or issues.
 
 ---
@@ -333,6 +335,7 @@ focus ring.
 
 **Sign in / sign up.** A dark brand panel explaining the bay states, next to
 the form. The pages behind email links (new password, confirm email) use it too.
+A quiet row at the bottom links to the privacy notice, source code and licenses.
 
 **Emails.** All share one layout, `src/lib/email-template.ts`: the logo on paper,
 one card, one ink button, and a plain-text version. The logo travels inside the

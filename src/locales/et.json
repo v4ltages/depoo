@@ -177,7 +177,8 @@
       "car": "Sõiduauto",
       "van": "Kaubik",
       "truck": "Veoauto",
-      "bus": "Buss"
+      "bus": "Buss",
+      "trailer": "Haagis"
     },
     "insurance": {
       "amount": "Makse (€)",

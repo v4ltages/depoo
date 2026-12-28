@@ -9,7 +9,7 @@ import { daysUntil, formatDate, toIsoDate } from '#/lib/dates'
  * client.
  */
 
-export const VEHICLE_TYPES = ['car', 'van', 'truck', 'bus'] as const
+export const VEHICLE_TYPES = ['car', 'van', 'truck', 'bus', 'trailer'] as const
 export type VehicleType = (typeof VEHICLE_TYPES)[number]
 
 export const PAYMENT_PERIODS = ['year', 'quarter', 'month'] as const
@@ -41,7 +41,17 @@ export const SUGGESTED_KINDS: Record<VehicleType, StoredKind[]> = {
   car: ['inspection'],
   van: ['inspection'],
   truck: ['inspection', 'tachograph'],
-  bus: ['inspection', 'tachograph', 'fireExtinguisher'],
+  bus: ['inspection', 'tachograph'],
+  trailer: ['inspection'],
+}
+
+/**
+ * Only required in some countries: a chip in the form, but not added by
+ * default or shown as missing.
+ */
+export const OPTIONAL_KINDS: Partial<Record<VehicleType, StoredKind[]>> = {
+  bus: ['fireExtinguisher'],
+  trailer: ['fireExtinguisher'],
 }
 
 export const POLICY_KINDS = ['kasko', 'traffic'] as const

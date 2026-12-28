@@ -177,7 +177,8 @@
       "car": "Car",
       "van": "Van",
       "truck": "Truck",
-      "bus": "Bus"
+      "bus": "Bus",
+      "trailer": "Trailer"
     },
     "insurance": {
       "amount": "Premium (€)",

@@ -133,8 +133,9 @@ export const vehicles = pgTable(
       sql`(${t.serviceIntervalKm} is null or ${t.serviceIntervalKm} > 0) and (${t.serviceIntervalMonths} is null or ${t.serviceIntervalMonths} > 0)`,
     ),
     check(
-      'vehicles_type_valid',
-      sql`${t.vehicleType} in ('car', 'van', 'truck', 'bus')`,
+      // db:push only notices a changed check by its name: rename it with the list.
+      'vehicles_type_valid_v2',
+      sql`${t.vehicleType} in ('car', 'van', 'truck', 'bus', 'trailer')`,
     ),
     check(
       'vehicles_year_range',
