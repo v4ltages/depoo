@@ -33,8 +33,7 @@
     "sign_up": "Sign up",
     "sign_out": "Sign out",
     "fleet": "Fleet",
-    "label": "Main",
-    "privacy": "Privacy"
+    "label": "Main"
   },
   "dashboard": {
     "heading": "Vehicles",
@@ -754,6 +753,7 @@
     }
   },
   "meta": {
+    "page": "{{title}} of this Depoo.",
     "home": "Every vehicle with its status, next deadline and open issues.",
     "vehicle": "Deadlines, costs, service records, issues and files of {{name}} ({{plate}}).",
     "edit": "Change the details, deadlines, insurance and leasing of {{name}}.",

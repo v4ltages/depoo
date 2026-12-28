@@ -30,20 +30,20 @@ const getRootContext = createServerFn({ method: 'GET' }).handler(async () => {
     { resolveLang },
     { isRegistrationOpen },
     { isMailEnabled },
-    { privacyUrl },
+    { pageLinks },
   ] = await Promise.all([
     import('#/lib/auth'),
     import('#/lib/lang.server'),
     import('#/lib/registration.server'),
     import('#/lib/mail.server'),
-    import('#/lib/privacy.server'),
+    import('#/lib/pages.server'),
   ])
   const user = await getCurrentUserFn()
   return {
     user,
     lang: resolveLang(),
     mailEnabled: isMailEnabled(),
-    privacyUrl: privacyUrl(),
+    pageLinks: await pageLinks(),
     registrationOpen: isRegistrationOpen(),
   }
 })

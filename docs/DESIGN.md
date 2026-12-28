@@ -270,8 +270,8 @@ fills; use it on card or background.
 Language and theme (same as device, light, dark) are dropdowns, both quiet
 ghost buttons. The account
 is an ink circle with initials; its menu holds the distance unit, import and
-export, _Password and account_, licenses, the operator's privacy notice if
-there is one, and sign out. There is no other
+export, _Password and account_, licenses, the operator's own pages if
+there are any, and sign out. There is no other
 settings page.
 
 **Fleet dashboard.** A status strip with one bay per state (Overdue, Due
@@ -335,7 +335,7 @@ focus ring.
 
 **Sign in / sign up.** A dark brand panel explaining the bay states, next to
 the form. The pages behind email links (new password, confirm email) use it too.
-A quiet row at the bottom links to the privacy notice, source code and licenses.
+A quiet row at the bottom links to the operator's own pages, source code and licenses.
 
 **Emails.** All share one layout, `src/lib/email-template.ts`: the logo on paper,
 one card, one ink button, and a plain-text version. The logo travels inside the

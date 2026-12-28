@@ -1,9 +1,8 @@
 <!--
 A privacy notice for your own Depoo. How to use it:
 
-1. Copy the text below to a page of your own, such as your website.
-2. Replace everything in [square brackets] and delete what does not apply.
-3. Set the address of the page as PRIVACY_URL in .env and restart Depoo.
+1. Replace everything in [square brackets] and delete what does not apply.
+2. Save it as docs/pages/privacy.md. Depoo shows it at /privacy and links to it.
 
 It describes Depoo as it comes. If you changed the code, or your server or
 reverse proxy keeps more, add that. This is a starting point, not legal advice.

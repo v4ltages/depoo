@@ -33,8 +33,7 @@
     "sign_up": "Registreeru",
     "sign_out": "Logi välja",
     "fleet": "Autopark",
-    "label": "Peamenüü",
-    "privacy": "Privaatsus"
+    "label": "Peamenüü"
   },
   "dashboard": {
     "heading": "Sõidukid",
@@ -754,6 +753,7 @@
     }
   },
   "meta": {
+    "page": "Selle Depoo leht: {{title}}.",
     "home": "Kõik sõidukid koos seisundi, järgmise tähtaja ja lahtiste probleemidega.",
     "vehicle": "Sõiduki {{name}} ({{plate}}) tähtajad, kulud, hoolduskirjed, probleemid ja failid.",
     "edit": "Muutke sõiduki {{name}} andmeid, tähtaegu, kindlustust ja liisingut.",

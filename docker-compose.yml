@@ -21,6 +21,8 @@ services:
       UPLOAD_DIR: /app/uploads
     volumes:
       - uploads:/app/uploads
+      # Your own pages, such as a privacy notice, see docs/pages/README.md.
+      - ./docs/pages:/app/docs/pages:ro
     healthcheck:
       test:
         - CMD

@@ -1,9 +1,9 @@
 <!--
 Privaatsusteade teie enda Depoo jaoks. Kuidas seda kasutada:
 
-1. Kopeerige allolev tekst oma lehele, näiteks ettevõtte kodulehele.
-2. Asendage kõik [nurksulgudes] kohad ja kustutage see, mis teie kohta ei käi.
-3. Lisage lehe aadress faili .env väärtusena PRIVACY_URL ja taaskäivitage Depoo.
+1. Asendage kõik [nurksulgudes] kohad ja kustutage see, mis teie kohta ei käi.
+2. Salvestage see failina docs/pages/privacy.et.md. Depoo näitab seda aadressil
+   /privacy ja lisab lingi.
 
 Tekst kirjeldab muutmata Depood. Kui muutsite koodi või kui teie server või
 pöördproksi säilitab rohkem andmeid, lisage see. See on lähtekoht, mitte

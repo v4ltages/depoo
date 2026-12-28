@@ -24,9 +24,6 @@ const problems = [
   mailOn &&
     !/^https?:\/\//.test(env.APP_URL ?? '') &&
     'APP_URL must be the address of this Depoo, for links in emails, e.g. https://depoo.example.com',
-  env.PRIVACY_URL?.trim() &&
-    !/^https?:\/\//i.test(env.PRIVACY_URL.trim()) &&
-    'PRIVACY_URL must be a full address, e.g. https://example.com/privacy',
   ...['SMTP_USER', 'SMTP_PASSWORD', 'MAIL_FROM'].map(
     (name) => mailOn && !env[name]?.trim() && `${name} is not set.`,
   ),

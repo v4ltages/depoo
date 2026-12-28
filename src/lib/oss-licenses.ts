@@ -121,6 +121,12 @@ export const runtimeLicenses: OssLicense[] = [
     url: 'https://www.i18next.com',
   },
   {
+    name: 'marked',
+    version: '18.4.4',
+    license: 'MIT',
+    url: 'https://marked.js.org',
+  },
+  {
     name: 'nodemailer',
     version: '11.1.0',
     license: 'MIT-0',

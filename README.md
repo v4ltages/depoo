@@ -184,15 +184,22 @@ docker compose exec app npm run reset-password name@example.com
 
 It prints a new random password to pass on, and signs the account out everywhere. Without an email it lists the accounts.
 
+### Your own pages
+
+Save a Markdown file in [`docs/pages`](docs/pages/README.md) and Depoo shows it as a page: `docs/pages/terms.md` is at `/terms`, and `terms.et.md` is the same page in Estonian. Use it for a privacy notice, terms or contact details. Depoo links to your pages on the sign-in page and in the account menu.
+
+Everything there is public. Git ignores your files in that folder, so they stay out of the code and an update does not touch them. That also means only your own [backups](#backups) have a copy.
+
 ### Backups
 
-A full backup is the database, the uploaded files and the settings:
+A full backup is the database, the uploaded files, the settings and your own pages:
 
 ```bash
 mkdir -p backups
 docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backups/depoo.sql
 docker compose cp app:/app/uploads backups/
 cp .env backups/depoo.env
+cp -r docs/pages backups/
 ```
 
 Then move the `backups` folder to another computer, somewhere safe: it holds your passwords. With S3 storage, back up the bucket instead of `uploads`.
@@ -208,6 +215,7 @@ On a server where Depoo has no data yet, with the `backups` folder in the Depoo 
 
 ```bash
 cp backups/depoo.env .env
+cp -r backups/pages docs/
 docker compose up -d --wait db
 docker compose exec -T db sh -c 'psql -q -U "$POSTGRES_USER" "$POSTGRES_DB"' < backups/depoo.sql
 docker compose up -d
@@ -268,7 +276,7 @@ If you run Depoo for a business, you are responsible for the personal data in it
 
 **What is up to you:**
 
-- **Privacy notice.** Fill in the ready-made one ([English](docs/privacy-notice.md), [Estonian](docs/privacy-notice.et.md)), put it on a page of your own and set its address as `PRIVACY_URL` in `.env`. Depoo then links to it. Do this before you set `REGISTRATION=public`.
+- **Privacy notice.** Fill in the template ([English](docs/privacy-notice.md), [Estonian](docs/privacy-notice.et.md)) and save it as `docs/pages/privacy.md` or `docs/pages/privacy.et.md`. Depoo shows it at `/privacy` and links to it. Do this before you set `REGISTRATION=public`. See [Your own pages](#your-own-pages).
 - **Agreements.** Your hosting, email and S3 providers handle the data for you, so you need a data processing agreement with each.
 - **Backups.** A deleted account stays in older backups. Decide how long you keep them, and after restoring one, delete those accounts again.
 - **Logs.** Your reverse proxy may keep visitors' IP addresses. Set how long.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SOURCE_URL } from '#/lib/source'
 import BayIcon from './BayIcon'
+import PageAnchor from './PageAnchor'
 
 const LEGEND = ['ok', 'soon', 'overdue', 'issue', 'service'] as const
 
@@ -60,19 +61,12 @@ export function AuthShell({ children }: { children: ReactNode }) {
 /** Links for people who are not signed in, and so have no account menu. */
 function AuthFooter() {
   const { t } = useTranslation()
-  const { privacyUrl } = useRouteContext({ from: '__root__' })
+  const { pageLinks } = useRouteContext({ from: '__root__' })
   return (
     <footer className="mt-auto flex flex-wrap justify-center gap-x-6 pt-10 text-sm text-muted-foreground lg:mt-0">
-      {privacyUrl && (
-        <a
-          href={privacyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={footerLinkClass}
-        >
-          {t('nav.privacy')}
-        </a>
-      )}
+      {pageLinks.map((page) => (
+        <PageAnchor key={page.name} page={page} className={footerLinkClass} />
+      ))}
       <a
         href={SOURCE_URL}
         target="_blank"

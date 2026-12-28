@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import type { AuthUser, DistanceUnit } from '../lib/auth-context'
 import { updateSettings } from '../lib/settings'
 import { serverErrorMessage } from '../lib/zod-issues'
+import PageAnchor from './PageAnchor'
 import { menuItemClass, menuPopupClass } from './ui/menu'
 
 const logout = createServerFn({ method: 'POST' }).handler(async () => {
@@ -28,7 +29,7 @@ const separator = <div role="separator" className="my-1 h-px bg-border" />
 /** Who is signed in, the distance unit, licenses and sign out. */
 export default function AccountMenu({ user }: { user: AuthUser }) {
   const { t } = useTranslation()
-  const { privacyUrl } = useRouteContext({ from: '__root__' })
+  const { pageLinks } = useRouteContext({ from: '__root__' })
   const [error, setError] = useState('')
 
   const changeUnit = async (distanceUnit: DistanceUnit) => {
@@ -129,17 +130,14 @@ export default function AccountMenu({ user }: { user: AuthUser }) {
             >
               {t('footer.openSource')}
             </Menu.LinkItem>
-            {privacyUrl && (
+            {pageLinks.map((page) => (
               <Menu.LinkItem
+                key={page.name}
                 closeOnClick
-                href={privacyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                render={<PageAnchor page={page} />}
                 className={menuItemClass}
-              >
-                {t('nav.privacy')}
-              </Menu.LinkItem>
-            )}
+              />
+            ))}
             <Menu.Item
               // Stays open to show an error; success leaves the page.
               closeOnClick={false}

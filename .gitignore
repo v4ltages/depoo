@@ -16,6 +16,10 @@ todos.json
 uploads/
 backups/
 
+# Your own pages, see docs/pages/README.md
+docs/pages/*
+!docs/pages/README.md
+
 # Editor settings
 .vscode/
 
