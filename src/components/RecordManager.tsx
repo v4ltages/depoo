@@ -29,6 +29,7 @@ import {
 import { vehicleIdSchema } from '#/lib/schemas/vehicle'
 import { fieldErrorMessage, serverErrorMessage } from '#/lib/zod-issues'
 import { mileageJump } from '#/lib/mileage'
+import { moneyToInput } from '#/lib/money'
 import DocumentLinkField from './DocumentLinkField'
 import type { LinkableDocument } from './DocumentLinkField'
 import LeaveGuard, { DiscardDialog } from './LeaveGuard'
@@ -282,7 +283,7 @@ export default function RecordManager({
     setOdometerKm(kmToDistanceInput(record.odometerKm, unit))
     setOriginalKm(record.odometerKm)
     setDirty(false)
-    setCost(record.cost ?? '')
+    setCost(moneyToInput(record.cost, locale))
     setDocOptions(record.documents)
     setSelectedIds(record.documents.map((doc) => doc.id))
     // The mileage noted back then, not today's reading.
@@ -570,9 +571,7 @@ export default function RecordManager({
             >
               <Input
                 id="record-cost"
-                type="number"
-                min={0}
-                step={0.01}
+                type="text"
                 inputMode="decimal"
                 value={cost}
                 onChange={(event) => {

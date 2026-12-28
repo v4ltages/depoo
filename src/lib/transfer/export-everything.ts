@@ -1,16 +1,20 @@
-import { asc, eq } from 'drizzle-orm'
+import { asc, desc, eq } from 'drizzle-orm'
 import { db } from '#/db/index'
 import {
+  deadlineNotices,
   documents,
   issueDocuments,
   issues,
   recordDocuments,
+  sessions,
   users,
   vehicleRecords,
   vehicles,
 } from '#/db/schema'
 import type { DistanceUnit } from '#/lib/auth-context'
-import { todayIso, toIsoDate } from '#/lib/dates'
+import { KM_PER_MILE, todayIso, toIsoDate } from '#/lib/dates'
+import { deadlineName } from '#/lib/deadlines'
+import type { DeadlineKind } from '#/lib/deadlines'
 import { i18n } from '#/lib/i18n'
 import type { Lang } from '#/lib/i18n'
 import { getStorage } from '#/lib/storage'
@@ -66,6 +70,80 @@ async function accountSheet(userId: string, lang: Lang): Promise<Sheet> {
       width: Math.max(heading.length + 3, 24),
     })),
     rows: [cells.map(([, cell]) => cell)],
+  }
+}
+
+/** Where the account is signed in, sign-ins that have run out included. */
+async function devicesSheet(userId: string, lang: Lang): Promise<Sheet> {
+  const t = i18n.getFixedT(lang)
+  const rows = await db.query.sessions.findMany({
+    where: eq(sessions.userId, userId),
+    columns: { device: true, lastUsedAt: true, expiresAt: true },
+    orderBy: desc(sessions.expiresAt),
+  })
+  return {
+    name: t('account.devices.title'),
+    columns: [
+      { heading: t('transfer.devices.device'), width: 28 },
+      { heading: t('transfer.devices.lastUsed'), width: 20 },
+      { heading: t('transfer.devices.until'), width: 20 },
+    ],
+    rows: rows.map((row) => [
+      text(row.device ?? t('account.devices.unknown')),
+      day(row.lastUsedAt),
+      day(row.expiresAt),
+    ]),
+  }
+}
+
+/** The deadline reminders emailed so far. */
+async function remindersSheet(
+  userId: string,
+  lang: Lang,
+  unit: DistanceUnit,
+): Promise<Sheet> {
+  const t = i18n.getFixedT(lang)
+  const rows = await db
+    .select({
+      plate: vehicles.licensePlate,
+      kind: deadlineNotices.kind,
+      label: deadlineNotices.label,
+      due: deadlineNotices.due,
+      stage: deadlineNotices.stage,
+      sentAt: deadlineNotices.sentAt,
+    })
+    .from(deadlineNotices)
+    .innerJoin(vehicles, eq(deadlineNotices.vehicleId, vehicles.id))
+    .where(eq(vehicles.userId, userId))
+    .orderBy(desc(deadlineNotices.sentAt), asc(vehicles.licensePlate))
+  return {
+    name: t('transfer.reminders.title'),
+    columns: [
+      { heading: t('transfer.fields.plate'), width: 22 },
+      { heading: t('transfer.fields.deadlineName'), width: 28 },
+      { heading: t('vehicleForm.dueDate'), width: 14 },
+      { heading: `${t('transfer.fields.dueKm')} (${unit})`, width: 24 },
+      { heading: t('issues.status'), width: 20 },
+      { heading: t('transfer.reminders.sent'), width: 14 },
+    ],
+    rows: rows.map((row) => {
+      // Stored as "2027-03-01|120000", either part may be empty.
+      const [date, km] = row.due.split('|')
+      const kind = row.kind as DeadlineKind
+      return [
+        text(row.plate),
+        text(deadlineName({ kind, label: row.label }, t)),
+        date ? { type: 'date', value: date.slice(0, 10) } : null,
+        km
+          ? {
+              type: 'number',
+              value: Math.round(Number(km) / (unit === 'mi' ? KM_PER_MILE : 1)),
+            }
+          : null,
+        text(t(`dashboard.board.${row.stage}`)),
+        day(row.sentAt),
+      ]
+    }),
   }
 }
 
@@ -157,12 +235,15 @@ export async function exportEverything(
   unit: DistanceUnit,
 ) {
   const t = i18n.getFixedT(lang)
-  const [account, fleet, files, storage] = await Promise.all([
-    accountSheet(userId, lang),
-    fleetSheets(userId, lang, unit, { links: true }),
-    loadFiles(userId),
-    getStorage(),
-  ])
+  const [account, devices, reminders, fleet, files, storage] =
+    await Promise.all([
+      accountSheet(userId, lang),
+      devicesSheet(userId, lang),
+      remindersSheet(userId, lang, unit),
+      fleetSheets(userId, lang, unit, { links: true }),
+      loadFiles(userId),
+      getStorage(),
+    ])
   const stem = `depoo-${todayIso()}`
 
   async function* entries() {
@@ -192,7 +273,11 @@ export async function exportEverything(
     // Last, since only now it is known whether every file was there.
     yield {
       name: `${stem}.${format}`,
-      body: await writeSpreadsheet(format, [account, ...fleet, list], lang),
+      body: await writeSpreadsheet(
+        format,
+        [account, devices, ...fleet, reminders, list],
+        lang,
+      ),
     }
   }
 

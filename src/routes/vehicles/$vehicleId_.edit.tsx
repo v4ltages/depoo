@@ -15,6 +15,7 @@ import VehicleForm, {
 import { withDeadlineData } from '#/lib/deadline-data'
 import { saveVehicle } from '#/lib/vehicle-save'
 import { useDistanceUnit } from '#/lib/auth-context'
+import { useLocale } from '#/lib/dates'
 import { updateVehicleSchema, vehicleIdSchema } from '#/lib/schemas/vehicle'
 import { eq } from 'drizzle-orm'
 import { useTranslation } from 'react-i18next'
@@ -80,6 +81,7 @@ function EditVehiclePage() {
   const router = useRouter()
   const { t } = useTranslation()
   const unit = useDistanceUnit()
+  const locale = useLocale()
   const vehicleId = String(vehicle.id)
 
   return (
@@ -88,7 +90,7 @@ function EditVehiclePage() {
       focus={focus}
       fallbackName={vehicle.name}
       description={t('meta.edit', { name: vehicle.name })}
-      defaultValues={vehicleToForm(vehicle, unit)}
+      defaultValues={vehicleToForm(vehicle, unit, locale)}
       history={{
         lastService: vehicle.lastService,
         kmPerDay: vehicle.kmPerDay,

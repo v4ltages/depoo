@@ -44,7 +44,7 @@ leaves from ready for the road.
 
 | Language           | Text                                         |
 | ------------------ | -------------------------------------------- |
-| Estonian (primary) | Sõidukite hooldustoimik igale ärile          |
+| Estonian (primary) | Sõidukite hooldustoimik igale ettevõttele    |
 | English            | Fleet maintenance records for every business |
 
 The tagline is site text (`common.tagline`), never part of the logo image.
@@ -119,7 +119,7 @@ Every vehicle has one status, shown as the state of its bay door.
 | `soon`    | Closed, oxide bottom slat (= the logo) | A deadline within 30 days                    | Due soon / Tähtaeg läheneb        |
 | `overdue` | Closed, all three slats oxide          | A deadline has passed (wins over everything) | Overdue / Tähtaeg ületatud        |
 | `issue`   | Closed, oxide middle slat              | An open issue, medium severity or higher     | Open issue / Lahtine probleem     |
-| `service` | Half open                              | An issue is _in progress_                    | In service / Hoolduses            |
+| `service` | Half open                              | An issue is _in progress_                    | Being serviced / Hoolduses        |
 | `open`    | Open                                   | Empty: no vehicle or no date set             | No dates set / Kuupäevad puuduvad |
 
 - **One accent colour.** Urgency is carried by shape (one slat vs. all
@@ -275,7 +275,7 @@ there are any, and sign out. There is no other
 settings page.
 
 **Fleet dashboard.** A status strip with one bay per state (Overdue, Due
-soon, In service, Ready; Open issue and No dates set only when they apply) that
+soon, Being serviced, Ready; Open issue and No dates set only when they apply) that
 also filters the page; then _Needs attention_, the to-do list (overdue and
 due-soon deadlines, and open issues); then _All vehicles_ as a board of bays or a
 table. Search sits beside _Add vehicle_ and filters everything; search, tile, view
@@ -317,7 +317,7 @@ file can be read back.
 
 **Forms.** Create and edit share one component, `VehicleForm`, under the same
 header as the vehicle page (bay icon, name, plate, live as you type). It starts
-with what a new vehicle needs: basic info, deadlines and traffic insurance.
+with what a new vehicle needs: basic info, deadlines and third-party insurance.
 Service plan, kasko, leasing and notes sit behind _Add more details_, open when
 filled in. Deadlines are a ledger card, one row per date: bay icon, label, date,
 time left and a clear button. A set date looks like text until hovered; an empty

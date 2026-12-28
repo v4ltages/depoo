@@ -95,6 +95,9 @@ export function guessColumns(
   return columns
 }
 
+/** Sheets of a full export that are not imported, though they have registrations. */
+const EXPORT_ONLY = ['transfer.files.title', 'transfer.reminders.title']
+
 function guessKind(
   table: FileTable,
   headings: string[],
@@ -105,8 +108,7 @@ function guessKind(
     inAllLanguages(`transfer.kinds.${kind}`).includes(name),
   )
   if (named) return named
-  // The list of files in a full export has registrations too.
-  if (inAllLanguages('transfer.files.title').includes(name)) return null
+  if (EXPORT_ONLY.some((key) => inAllLanguages(key).includes(name))) return null
   const scores = TRANSFER_KINDS.map((kind) => {
     const columns = guessColumns(kind, headings, rows)
     const required = TRANSFER_FIELDS[kind].filter((field) => field.required)

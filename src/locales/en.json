@@ -7,7 +7,7 @@
     "delete": "Delete",
     "cancel": "Cancel",
     "save": "Save",
-    "loading": "Loading...",
+    "loading": "Loading…",
     "backToFleet": "Back to fleet",
     "notFound": "Page not found",
     "notFoundDesc": "The page you're looking for doesn't exist.",
@@ -55,7 +55,8 @@
       "viewDetails": "View details",
       "relative": {
         "inDays": "in {{count}} days",
-        "overdue": "{{count}} days overdue",
+        "overdue_one": "{{count}} day overdue",
+        "overdue_other": "{{count}} days overdue",
         "today": "today",
         "tomorrow": "tomorrow"
       },
@@ -63,7 +64,7 @@
       "until": "until {{date}}",
       "policies": {
         "kasko": "Kasko",
-        "traffic": "Traffic"
+        "traffic": "Third-party"
       }
     },
     "attention": {
@@ -79,7 +80,7 @@
       "ok": "Ready",
       "soon": "Due soon",
       "overdue": "Overdue",
-      "service": "In service",
+      "service": "Being serviced",
       "open": "No dates set",
       "noDeadlines": "No deadlines set",
       "more": "+{{count}} more",
@@ -127,7 +128,7 @@
       "periodQuarter": "Quarterly",
       "periodMonth": "Monthly"
     },
-    "notes_placeholder": "Additional notes..."
+    "notes_placeholder": "Additional notes…"
   },
   "vehicleForm": {
     "add": "Add vehicle",
@@ -135,7 +136,7 @@
     "saveVehicle": "Save vehicle",
     "editing": "Editing",
     "saveChanges": "Save changes",
-    "saving": "Saving...",
+    "saving": "Saving…",
     "saveError": "Could not save the vehicle.",
     "countries": {
       "eu": "European Union",
@@ -160,8 +161,8 @@
       "leasingPeriod": "Leasing period",
       "kaskoAmount": "Comprehensive insurance",
       "kaskoPeriod": "Comprehensive period",
-      "trafficAmount": "Traffic insurance",
-      "trafficPeriod": "Traffic insurance period",
+      "trafficAmount": "Third-party insurance",
+      "trafficPeriod": "Third-party insurance period",
       "type": "Vehicle type"
     },
     "addDeadline": "Add deadline",
@@ -187,6 +188,8 @@
       "title": "Service plan",
       "everyKm": "Every ({{unit}})",
       "everyMonths": "Every (months)",
+      "interval_one": "every month",
+      "interval_other": "every {{count}} months",
       "kmPlaceholder": "30000",
       "last": "Last service",
       "noneLogged": "None logged yet",
@@ -242,7 +245,7 @@
     "planWaiting": "Next service: log the last one to start counting",
     "logService": "Log service",
     "confirmHigherOdometer": "{{value}} is more than double the current mileage ({{distance}}). Save it anyway?",
-    "confirmRemoveDeadline": "Remove “{{name}}” from this vehicle’s deadlines?",
+    "confirmRemoveDeadline": "Remove “{{name}}” from this vehicle's deadlines?",
     "addOdometer": "Add mileage",
     "quick": {
       "service": "Service",
@@ -256,10 +259,10 @@
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "submitting": "Signing in...",
+      "submitting": "Signing in…",
       "noAccount": "Don't have an account?",
       "createOne": "Create one",
-      "error": "Login failed",
+      "error": "Could not sign in",
       "subtitle": "Sign in to manage your fleet",
       "forgot": "Forgot password?"
     },
@@ -269,7 +272,7 @@
       "password": "Password",
       "confirmPassword": "Confirm password",
       "submit": "Create account",
-      "submitting": "Creating account...",
+      "submitting": "Creating account…",
       "hasAccount": "Already have an account?",
       "signIn": "Sign in",
       "error": "Registration failed",
@@ -301,7 +304,7 @@
       "title": "Forgot your password?",
       "subtitle": "Enter your email and we will send you a link to choose a new one.",
       "submit": "Send link",
-      "submitting": "Sending...",
+      "submitting": "Sending…",
       "sentTitle": "Check your email",
       "sent": "If {{email}} has an account here, a link is on its way. It works for 1 hour.",
       "spam": "Nothing there? Look in the spam folder.",
@@ -311,7 +314,7 @@
       "title": "Choose a new password",
       "subtitle": "You will be signed in here and signed out everywhere else.",
       "submit": "Save password",
-      "submitting": "Saving...",
+      "submitting": "Saving…",
       "again": "Get a new link"
     },
     "confirm": {
@@ -365,7 +368,13 @@
     "wrongPassword": "Wrong password",
     "invalidVat": "Check the VAT number: it starts with the country code, e.g. EE123456789",
     "linkExpired": "This link has expired or was already used. Get a new one.",
-    "tooManyEmails": "Too many emails requested. Try again in an hour."
+    "tooManyEmails": "Too many emails requested. Try again in an hour.",
+    "duplicateDeadline": "This deadline is already on the list",
+    "notFound": "This no longer exists. Reload the page.",
+    "signedOut": "You are signed out. Sign in again.",
+    "emptyFile": "The file is empty.",
+    "fileTooLarge": "The file is larger than 10 MB.",
+    "unreadableFile": "The file could not be read."
   },
   "placeholders": {
     "email": "you@example.com",
@@ -378,53 +387,53 @@
     "lastName": "e.g. Tamm"
   },
   "footer": {
-    "copyright": "© {{year}} v4ltages. Depoo is free software under the AGPL-3.0 license, without any warranty.",
+    "copyright": "© {{year}} v4ltages. Depoo is free software under the AGPL-3.0 licence, without any warranty.",
     "sourceCode": "Source code",
     "readLicense": "Read the AGPL-3.0",
     "logoLicense": "Terms for the logo",
-    "openSource": "Open-source licenses"
+    "openSource": "Open-source licences"
   },
   "licenses": {
-    "title": "Open-source licenses",
-    "intro": "Depoo is built on the shoulders of the open-source community. This page lists the open-source libraries used to create it.",
+    "title": "Open-source licences",
+    "intro": "Depoo builds on the work of the open-source community. This page lists the open-source libraries used to create it.",
     "thankYou": "A heartfelt thank you to every developer and maintainer who contributes their time and knowledge to open source. Your work makes projects like this possible.",
     "runtime": "Runtime libraries",
     "devTools": "Development tools",
     "note": "Versions listed reflect the dependencies at the time of the latest release. Each library remains the property of its respective authors and is licensed under the terms shown above.",
-    "fullTexts": "Full license texts of the libraries and fonts"
+    "fullTexts": "Full licence texts of the libraries and fonts"
   },
   "documents": {
-    "uploading": "Uploading...",
+    "uploading": "Uploading…",
     "deleteConfirm": "Delete “{{name}}”?",
-    "deleteConfirmLinked": "Delete “{{name}}”? It is linked to {{issues}} issue(s) and {{records}} record(s); those links will be removed.",
+    "deleteConfirmLinked": "Delete “{{name}}”? It is also removed from the records and issues it is attached to.",
     "viewFile": "View {{name}}",
     "previewNotAvailable": "Preview not available for this file type",
     "previewError": "Could not load preview",
     "tooLarge": "{{name}} is larger than the 10 MB limit",
-    "loadError": "Could not load documents.",
+    "loadError": "Could not load files.",
     "uploadError": "Upload failed. Please try again.",
-    "deleteError": "Could not delete the document.",
-    "downloadError": "Could not download the document.",
+    "deleteError": "Could not delete the file.",
+    "downloadError": "Could not download the file.",
     "dropToAttach": "or drop files here",
     "uploadAndLink": "Add photo or file",
-    "empty": "No documents yet — upload your first file.",
-    "searchPlaceholder": "Search files, receipts, linked work…",
+    "empty": "No files yet. Upload your first one.",
+    "searchPlaceholder": "Search files, receipts, attached work…",
     "showingCount": "Showing {{shown}} of {{total}}",
     "rename": "Rename {{name}}",
     "actionsMenu": "File actions: {{name}}",
-    "renameError": "Could not rename the document.",
+    "renameError": "Could not rename the file.",
     "sort": {
       "label": "Sort",
       "newest": "Newest",
       "oldest": "Oldest",
-      "name": "Name (A-Z)"
+      "name": "Name (A–Z)"
     },
     "filters": {
-      "label": "Filter documents",
+      "label": "Filter files",
       "all": "All",
-      "linked": "Linked",
-      "unlinked": "Not linked",
-      "noResults": "No documents match this filter.",
+      "linked": "Attached",
+      "unlinked": "Not attached",
+      "noResults": "No files match this filter.",
       "clear": "Clear",
       "anyLink": "All files"
     },
@@ -452,17 +461,17 @@
     "date": "Date",
     "documents": "Receipts and files",
     "save": "Save record",
-    "saving": "Saving...",
+    "saving": "Saving…",
     "downloadDocument": "Download {{name}}",
     "none": "No records yet.",
     "deleteConfirm": "Delete “{{description}}”?",
     "loadError": "Could not load records.",
     "saveError": "Could not save the record.",
     "deleteError": "Could not delete the record.",
-    "odometer": "Odometer ({{unit}})",
+    "odometer": "Mileage ({{unit}})",
     "cost": "Cost (€)",
     "createdAt": "Created {{date}}",
-    "updateVehicleOdometer": "Update vehicle total mileage",
+    "updateVehicleOdometer": "Update the vehicle's mileage",
     "searchPlaceholder": "Search records",
     "showingCount": "Showing {{shown}} of {{total}}",
     "noResults": "No records match your search.",
@@ -482,19 +491,19 @@
     "title": "What is wrong *",
     "titlePlaceholder": "e.g. Rattle from front suspension",
     "description": "Details",
-    "descriptionPlaceholder": "Describe the issue, when it happens, ...",
+    "descriptionPlaceholder": "Describe what is wrong and when it happens…",
     "severity": "Severity",
     "status": "Status",
     "reportedOn": "Reported",
     "resolvedOn": "Resolved",
-    "odometer": "Odometer ({{unit}})",
-    "updateVehicleOdometer": "Update vehicle total mileage",
+    "odometer": "Mileage ({{unit}})",
+    "updateVehicleOdometer": "Update the vehicle's mileage",
     "documents": "Photos and files",
     "records": "Repair records that resolve it",
     "noRecords": "No records yet",
     "resolvedBy": "Resolved by",
     "save": "Save issue",
-    "saving": "Saving...",
+    "saving": "Saving…",
     "none": "No issues reported.",
     "deleteConfirm": "Delete “{{title}}”?",
     "loadError": "Could not load issues.",
@@ -551,7 +560,7 @@
       "fireExtinguisher": "Fire extinguisher",
       "custom": "Other",
       "kasko": "Kasko",
-      "traffic": "Traffic insurance",
+      "traffic": "Third-party insurance",
       "leasingEnd": "Lease end"
     },
     "needsMileage": "mileage needed"
@@ -656,9 +665,9 @@
       "lastServiceKm": "Last service at",
       "serviceIntervalKm": "Service every",
       "serviceIntervalMonths": "Service every (months)",
-      "trafficExpiry": "Traffic insurance expires",
-      "trafficAmount": "Traffic insurance premium",
-      "trafficPeriod": "Traffic insurance period",
+      "trafficExpiry": "Third-party insurance expires",
+      "trafficAmount": "Third-party insurance premium",
+      "trafficPeriod": "Third-party insurance period",
       "kaskoExpiry": "Kasko expires",
       "kaskoAmount": "Kasko premium",
       "kaskoPeriod": "Kasko period",
@@ -695,7 +704,7 @@
     "defaults": {
       "title": "When a vehicle has no value of its own",
       "hint": "Used for rows where the file does not say the country or type.",
-      "keepRest": "Add the columns that are not imported to the vehicle’s notes"
+      "keepRest": "Add the columns that are not imported to the vehicle's notes"
     },
     "count": {
       "vehicles_one": "{{count}} vehicle",
@@ -765,6 +774,15 @@
       "added": "Added",
       "attachedTo": "Attached to",
       "missing": "{{name}} (not found in storage)"
+    },
+    "devices": {
+      "device": "Device",
+      "lastUsed": "Last used",
+      "until": "Signed in until"
+    },
+    "reminders": {
+      "title": "Sent reminders",
+      "sent": "Sent"
     }
   },
   "meta": {

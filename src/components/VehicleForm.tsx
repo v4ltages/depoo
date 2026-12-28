@@ -35,6 +35,7 @@ import {
   useLocale,
 } from '#/lib/dates'
 import { mileageJump } from '#/lib/mileage'
+import { moneyToInput, normalizeMoney } from '#/lib/money'
 import type { DistanceUnit } from '#/lib/auth-context'
 import {
   KM_KINDS,
@@ -119,6 +120,7 @@ const day = (value: string | null) => (value ? value.slice(0, 10) : '')
 export function vehicleToForm(
   vehicle: StoredVehicle,
   unit: DistanceUnit,
+  locale: string,
 ): VehicleFormInput {
   const kasko = vehicle.policies.find((policy) => policy.kind === 'kasko')
   const traffic = vehicle.policies.find((policy) => policy.kind === 'traffic')
@@ -130,16 +132,16 @@ export function vehicleToForm(
     vehicleType: vehicle.vehicleType,
     year: vehicle.year?.toString() ?? '',
     odometerKm: kmToDistanceInput(vehicle.odometerKm, unit),
-    leasingAmount: vehicle.leasingAmount ?? '',
+    leasingAmount: moneyToInput(vehicle.leasingAmount, locale),
     leasingAmountPeriod: vehicle.leasingAmountPeriod,
     leasingEnd: day(vehicle.leasingEnd),
-    residualValue: vehicle.residualValue ?? '',
+    residualValue: moneyToInput(vehicle.residualValue, locale),
     serviceIntervalKm: kmToDistanceInput(vehicle.serviceIntervalKm, unit),
     serviceIntervalMonths: vehicle.serviceIntervalMonths?.toString() ?? '',
-    kaskoAmount: kasko?.amount ?? '',
+    kaskoAmount: moneyToInput(kasko?.amount, locale),
     kaskoPeriod: kasko?.period ?? 'year',
     kaskoExpiry: day(kasko?.expiresOn ?? null),
-    trafficAmount: traffic?.amount ?? '',
+    trafficAmount: moneyToInput(traffic?.amount, locale),
     trafficPeriod: traffic?.period ?? 'year',
     trafficExpiry: day(traffic?.expiresOn ?? null),
     deadlines: [...vehicle.deadlines]
@@ -283,6 +285,16 @@ const EXTRA_FIELDS: FieldName[] = [
   'notes',
 ]
 
+/** Compared as amounts: 450,00 and 450.00 are the same. */
+const MONEY_FIELDS = [
+  'leasingAmount',
+  'residualValue',
+  'kaskoAmount',
+  'trafficAmount',
+] as const
+const isMoneyField = (key: FieldName): key is (typeof MONEY_FIELDS)[number] =>
+  (MONEY_FIELDS as readonly string[]).includes(key)
+
 /** Deadline rows that will be saved: empty suggestions are not a change. */
 const filledDeadlines = (rows: DeadlineRowInput[]) =>
   JSON.stringify(rows.filter((row) => row.label || row.dueDate || row.dueKm))
@@ -317,7 +329,7 @@ function describeChanges(
           : period === 'year'
             ? t('vehicleDetail.perYear')
             : ''
-    return `${formatMoney(value.replace(',', '.'), locale)} ${suffix}`.trim()
+    return `${formatMoney(normalizeMoney(value), locale)} ${suffix}`.trim()
   }
 
   both(t('vehicle.fields.name'), (form) => form.name)
@@ -353,7 +365,9 @@ function describeChanges(
     [
       distance(form.serviceIntervalKm),
       form.serviceIntervalMonths &&
-        `${t('vehicleForm.service.everyMonths')} ${form.serviceIntervalMonths}`,
+        t('vehicleForm.service.interval', {
+          count: Number(form.serviceIntervalMonths),
+        }),
     ]
       .filter(Boolean)
       .join(', '),
@@ -472,7 +486,9 @@ export default function VehicleForm({
     key === 'deadlines'
       ? filledDeadlines(values.deadlines) !==
         filledDeadlines(defaultValues.deadlines)
-      : values[key] !== defaultValues[key],
+      : isMoneyField(key)
+        ? normalizeMoney(values[key]) !== normalizeMoney(defaultValues[key])
+        : values[key] !== defaultValues[key],
   )
   // One entry per label: the three kasko fields are one "Kasko" change.
   const changedLabels = [...new Set(changed.map((key) => FIELD_LABELS[key]))]
@@ -605,9 +621,8 @@ export default function VehicleForm({
               label={t('vehicleForm.insurance.amount')}
               id={`${kind}Amount`}
               name={`${kind}Amount`}
-              type="number"
+              type="text"
               inputMode="decimal"
-              step={0.01}
               placeholder={t('placeholders.money')}
             />
           )}
@@ -1165,9 +1180,8 @@ export default function VehicleForm({
                           label={t('vehicle.leasing.amount')}
                           id="leasingAmount"
                           name="leasingAmount"
-                          type="number"
+                          type="text"
                           inputMode="decimal"
-                          step={0.01}
                           placeholder={t('placeholders.money')}
                         />
                       )}
@@ -1208,9 +1222,8 @@ export default function VehicleForm({
                           hint={t('vehicleForm.hints.residualValue')}
                           id="residualValue"
                           name="residualValue"
-                          type="number"
+                          type="text"
                           inputMode="decimal"
-                          step={0.01}
                           placeholder={t('placeholders.money')}
                         />
                       )}

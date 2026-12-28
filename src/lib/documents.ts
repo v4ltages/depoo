@@ -91,11 +91,9 @@ export async function uploadDocument(
   await requireVehicle(data.vehicleId, userId)
 
   const buffer = Buffer.from(data.base64, 'base64')
-  if (buffer.length === 0) throw new Error('File is empty')
+  if (buffer.length === 0) throw new Error('validation.emptyFile')
   if (buffer.length > MAX_UPLOAD_BYTES) {
-    throw new Error(
-      `File is larger than the ${MAX_UPLOAD_BYTES / 1024 / 1024} MB limit`,
-    )
+    throw new Error('validation.fileTooLarge')
   }
 
   const storedFilename = `${randomUUID()}.${safeFileExtension(data.filename)}`

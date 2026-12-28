@@ -88,7 +88,12 @@ const DUE_ALIASES: Partial<Record<string, string[]>> = {
     'tehnoulevaatus kehtib',
   ],
   service: ['next service', 'service due', 'jargmine hooldus'],
-  tachograph: ['tachograph', 'tahhograaf', 'sojameeriku kalibreerimine'],
+  tachograph: [
+    'tachograph',
+    'tahhograaf',
+    'soidumeerik',
+    'soidumeeriku kalibreerimine',
+  ],
   adr: ['adr'],
   vehicleTax: ['tax', 'road tax', 'automaks'],
   warranty: ['warranty until', 'garantii kuni'],
@@ -214,6 +219,9 @@ export const TRANSFER_FIELDS: Record<TransferKind, TransferField[]> = {
       type: 'date',
       label: 'transfer.fields.trafficExpiry',
       aliases: [
+        'third party insurance',
+        // Heading of earlier exports, like the two below.
+        'traffic insurance expires',
         'traffic insurance',
         'insurance',
         'insurance expiry',
@@ -229,6 +237,8 @@ export const TRANSFER_FIELDS: Record<TransferKind, TransferField[]> = {
       type: 'money',
       label: 'transfer.fields.trafficAmount',
       aliases: [
+        'third party insurance',
+        'traffic insurance premium',
         'traffic insurance',
         'insurance',
         'insurance cost',
@@ -241,6 +251,7 @@ export const TRANSFER_FIELDS: Record<TransferKind, TransferField[]> = {
       key: 'trafficPeriod',
       type: 'period',
       label: 'transfer.fields.trafficPeriod',
+      aliases: ['traffic insurance period'],
     },
     {
       key: 'kaskoExpiry',

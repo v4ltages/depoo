@@ -10,6 +10,12 @@ interface ZodIssueLike {
 
 const KEY_PREFIX = 'validation.'
 
+/** Plain errors of the server, in words for the person using it. */
+const SERVER_ERRORS = new Map([
+  ['Not found', 'validation.notFound'],
+  ['Not authenticated', 'validation.signedOut'],
+])
+
 function isIssueLike(value: unknown): value is ZodIssueLike {
   return (
     typeof value === 'object' &&
@@ -57,7 +63,7 @@ export function serverErrorMessage(
   t: Translate,
 ): string | undefined {
   if (!(err instanceof Error) || err.message.length === 0) return undefined
-  const raw = err.message
+  const raw = SERVER_ERRORS.get(err.message) ?? err.message
   // A database error would show the query and its values.
   if (raw.startsWith('Failed query')) return undefined
   if (raw.startsWith(KEY_PREFIX)) {

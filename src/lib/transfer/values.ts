@@ -139,6 +139,8 @@ function dictionaries() {
       resolved: ['closed', 'done', 'fixed', 'suletud', 'korras', 'tehtud'],
       in_progress: ['in service', 'hoolduses', 'remondis'],
       open: ['new', 'uus', 'lahtine'],
+      // Wording of earlier Estonian exports.
+      dismissed: ['lukati tagasi'],
     }),
     yesNo: new Map([
       ...['yes', 'y', 'true', '1', 'x', 'jah', 'j', 'ja'].map(

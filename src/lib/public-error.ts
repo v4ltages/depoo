@@ -1,6 +1,5 @@
 /** Errors the app raises itself, worded for the person using it. */
-const OWN_MESSAGE =
-  /^(validation\.\w+|Not found|Not authenticated|File is (empty|larger than the \d+ MB limit))$/
+const OWN_MESSAGE = /^(validation\.\w+|Not found|Not authenticated)$/
 
 /** What a failed check of the input looks like: a list of issues as JSON. */
 function isIssueList(message: string): boolean {

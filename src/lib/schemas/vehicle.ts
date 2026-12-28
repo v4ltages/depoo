@@ -1,6 +1,7 @@
 import { COUNTRY_CODES } from '#/lib/countries'
 import { z } from 'zod'
 
+import { normalizeMoney } from '#/lib/money'
 import { PAYMENT_PERIODS, STORED_KINDS, VEHICLE_TYPES } from '#/lib/deadlines'
 import type {
   PaymentPeriod,
@@ -30,7 +31,7 @@ export const optionalDate = z
 
 export const optionalMoney = z
   .string()
-  .trim()
+  .overwrite(normalizeMoney)
   .refine((value) => value === '' || MONEY_PATTERN.test(value), {
     error: 'validation.invalidMoney',
   })

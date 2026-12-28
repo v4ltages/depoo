@@ -30,7 +30,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/fleet-dark.png">
-  <img src="docs/images/fleet-light.png" alt="The fleet page: how many vehicles are overdue, due soon, in service or ready, and a list of what needs attention">
+  <img src="docs/images/fleet-light.png" alt="The fleet page: how many vehicles are overdue, due soon, being serviced or ready, and a list of what needs attention">
 </picture>
 
 ## Why Depoo
@@ -54,7 +54,7 @@ _Depoo_ is the Estonian word for a depot: the place every vehicle returns to, ge
 - **Service and repair records** with dates, mileage, costs and receipts.
 - **Email reminders** 7 or 30 days before a deadline, and once more when it has passed.
 - **Issues** with a severity and status, from first report to repair.
-- **Costs** per vehicle for any period: repairs, insurance and leasing together.
+- **Costs** per vehicle by month, quarter or year: repairs, insurance and leasing together.
 - **Files**: photos, invoices and PDFs, encrypted before they are stored.
 - **Import and export** with Excel, OpenDocument and CSV, or export everything at once with all files.
 - **On any device**: phone and computer, light and dark, kilometres and miles, keyboard and screen reader.
@@ -271,7 +271,7 @@ Files are kept on the server, in the Docker volume `uploads`, unless you choose 
 
 If you run Depoo for a business, you are responsible for the personal data in it. Depoo helps you meet the GDPR, but cannot do it for you. This is a starting point, not legal advice.
 
-**What Depoo keeps:** the name, email and password (hashed) of each account, and what people enter: vehicles, records, issues and files. Files can hold personal data too, such as names on invoices. Its cookies are only for the login and the language.
+**What Depoo keeps:** the name, email, password (hashed) and, if given, VAT number of each account, the browser, type of device and last use of each sign-in, and what people enter: vehicles, records, issues and files. Files can hold personal data too, such as names on invoices. Its cookies are only for the login and the language.
 
 **What people can do themselves:** correct their name and email, download everything in their account (under _Import and export_), and delete it.
 
@@ -307,7 +307,7 @@ Depoo is built with [TanStack Start](https://tanstack.com/start) and React, [Dri
 
 ## Use of AI
 
-Much of the code, texts and documentation of Depoo was written with AI (Claude), directed/reviewed by contributors. Like all software, it can contain mistakes: if you find one, please [open an issue](https://github.com/v4ltages/depoo/issues).
+Much of the code, texts and documentation of Depoo was written with AI (Claude), directed and reviewed by its contributors. Like all software, it can contain mistakes: if you find one, please [open an issue](https://github.com/v4ltages/depoo/issues).
 
 ## License
 

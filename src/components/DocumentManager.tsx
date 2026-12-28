@@ -91,8 +91,7 @@ function readFileAsBase64(file: File): Promise<string> {
       const result = reader.result as string
       resolve(result.slice(result.indexOf(',') + 1))
     }
-    reader.onerror = () =>
-      reject(reader.error ?? new Error('Could not read the file'))
+    reader.onerror = () => reject(new Error('validation.unreadableFile'))
     reader.readAsDataURL(file)
   })
 }
@@ -564,8 +563,6 @@ export default function DocumentManager({ vehicleId }: { vehicleId: string }) {
             pendingDeleteDoc.issues.length + pendingDeleteDoc.records.length > 0
               ? t('documents.deleteConfirmLinked', {
                   name: pendingDeleteDoc.label || pendingDeleteDoc.originalName,
-                  issues: pendingDeleteDoc.issues.length,
-                  records: pendingDeleteDoc.records.length,
                 })
               : t('documents.deleteConfirm', {
                   name: pendingDeleteDoc.label || pendingDeleteDoc.originalName,
